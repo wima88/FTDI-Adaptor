@@ -35,7 +35,7 @@ POWER_NETS = ["GND", "+5V", "+3V3", "+1V8", "VBUS", "VBUS_F", "VCORE", "VPHY", "
 USB_NETS = ["USB_D_P", "USB_D_N", "FT_D_P", "FT_D_N"]
 MM = pcbnew.FromMM
 # JLCPCB 2-layer standard process (min track 0.127 mm = 5 mil)
-RULES_MM = {"m_MinClearance": 0.15, "m_TrackMinWidth": 0.127, "m_ViasMinSize": 0.5, "m_MinThroughDrill": 0.3,
+RULES_MM = {"m_MinClearance": 0.127, "m_TrackMinWidth": 0.127, "m_ViasMinSize": 0.5, "m_MinThroughDrill": 0.3,
             "m_HoleToHoleMin": 0.5, "m_CopperEdgeClearance": 0.3, "m_ViasMinAnnularWidth": 0.1,
             "m_HoleClearance": 0.25}
 
@@ -189,14 +189,15 @@ def write_rules():
             "diff_pair_width": 0.2, "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1,
             "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)",
             "track_width": 0.2, "via_diameter": 0.6, "via_drill": 0.3, "wire_width": 6, "priority": 2147483647}
-    ns["classes"] = [dict(base, name="Default"),
+    # Signals: 0.127 / 0.127 mm (5 mil, JLCPCB 2-layer minimum). Power and USB keep 0.15 clearance.
+    ns["classes"] = [dict(base, name="Default", track_width=0.127, clearance=0.127),
                      dict(base, name="Power", track_width=0.5, via_diameter=0.8, via_drill=0.4, priority=0),
                      dict(base, name="USB", track_width=0.2, diff_pair_width=0.2, diff_pair_gap=0.3, priority=1)]
     ns["netclass_patterns"] = ([{"netclass": "Power", "pattern": n} for n in POWER_NETS]
                                + [{"netclass": "USB", "pattern": n} for n in USB_NETS])
     ns.setdefault("meta", {"version": 4})
     rules = pro.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {})
-    rules.update({"min_clearance": 0.15, "min_track_width": 0.127, "min_via_diameter": 0.5,
+    rules.update({"min_clearance": 0.127, "min_track_width": 0.127, "min_via_diameter": 0.5,
                   "min_through_hole_diameter": 0.3, "min_hole_to_hole": 0.5, "min_copper_edge_clearance": 0.3,
                   "min_via_annular_width": 0.1, "min_hole_clearance": 0.25, "min_silk_clearance": 0.0,
                   "min_resolved_spokes": 1})
