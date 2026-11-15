@@ -1,0 +1,24 @@
+(kicad_sch
+	(version 20250610)
+	(generator "usb_gpio_gen")
+	(generator_version "10.0")
+	(uuid "cc5d0560-5b19-5ec4-b8db-e1b992e697bc")
+	(paper "A3")
+	(title_block
+		(title "Design notes")
+		(date "2026-11-15")
+		(rev "2")
+	)
+	(lib_symbols)
+	(text "PROFILES (same hardware, chosen by which program opens FTDI channel A)\n  PROFILE 1 - SWD + UART + IO: OpenOCD owns channel A. IO through OpenOCD's Tcl port\n              (ftdi set_signal / get_signal), a few ms per change.\n  PROFILE 2 - IO + UART:       pyftdi owns channel A (MPSSE GPIO), SWD idle (SWDIO input).\n  UART is channel B (/dev/ttyUSBx) in both profiles.\n\nDECIDED BEHAVIOUR\n- Outputs and SWCLK are LOW, SWDIO is an input and nRESET is released from power-up until\n  host software raises TGT_OE (R1 pull-down, FTDI pins are inputs until configured).\n- Host order: set output levels and SWDIO_OE first, then raise TGT_OE.\n- UART TX idles high and is not gated by TGT_OE.\n- Inputs read 0 when unconnected (100k pull-downs).\n- Host disconnect / crash: outputs keep their last state (no watchdog).\n\nUSER WARNINGS\n- One common VIO for every target signal: 5V on a 3.3V-only target will damage it.\n- Prefer TGT (VTref) so the board follows the target supply.\n- With VIO from the board and the target unpowered, TX/outputs can back-power the target\n  through its pin diodes (limited by the 220R series resistors).\n\nDESIGN CALLS (check when reviewing)\n- FT2232H, not FT4232H (cost): SWD and IO share channel A, hence the two profiles.\n- SN74LVC1T45 for every line (1.65-5.5V both sides, Ioff); 74LVC1G08 gates on TGT_OE.\n- SWDIO via the FTDI resistor trick on the 3.3V side + one shifter with OpenOCD SWDIO_OE.\n- nRESET open drain via 2N7002 (Q1), never drives high.\n- J-Link 20-pin connector so the existing J-Link/Tag-Connect adapter plugs in.\n- Rev 1's 16 outputs and per-channel voltage jumpers are dropped.\n- EEPROM 93LC56B; AMS1117 LDOs with 22uF tantalum; parts reused from the rev 1 stock."
+		(exclude_from_sim no)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "59c7d57c-df0d-5f11-990a-061680f78ab2")
+	)
+)

@@ -1,0 +1,319 @@
+(kicad_sch
+	(version 20250610)
+	(generator "usb_gpio_gen")
+	(generator_version "10.0")
+	(uuid "50c45e80-82f1-535f-9240-d858c82d983a")
+	(paper "A3")
+	(title_block
+		(title "USB Debug/IO Board rev2 - SWD + UART + 5 in / 5 out, common VIO")
+		(date "2026-11-15")
+		(rev "2")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30 40)
+		(size 70 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1feaacce-eb29-5871-b058-edebd2c97b92")
+		(property "Sheetname" "Power and USB-C"
+			(at 30 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_usb.kicad_sch"
+			(at 30 70.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 120 40)
+		(size 70 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1aa4fbfd-6566-5f08-8f4e-0daf554dfbff")
+		(property "Sheetname" "FT2232H USB interface"
+			(at 120 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ftdi.kicad_sch"
+			(at 120 70.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210 40)
+		(size 70 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "039acaa6-080c-53dc-a211-858fa4ff7279")
+		(property "Sheetname" "SWD, nRESET and UART"
+			(at 210 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "debug.kicad_sch"
+			(at 210 70.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 300 40)
+		(size 70 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c04eb3af-2cba-5eea-8944-1e5adfadf0ae")
+		(property "Sheetname" "Outputs OUT0-OUT4"
+			(at 300 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "outputs.kicad_sch"
+			(at 300 70.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 90)
+		(size 70 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "44d55fbb-0787-5247-b522-a6cef39a6f8c")
+		(property "Sheetname" "Inputs IN0-IN4"
+			(at 30 89.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "inputs.kicad_sch"
+			(at 30 120.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 120 90)
+		(size 70 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e903c7a2-b50f-583a-863e-c268bcae8823")
+		(property "Sheetname" "VIO selector and connectors"
+			(at 120 89.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "vio_connectors.kicad_sch"
+			(at 120 120.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210 90)
+		(size 70 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "cc5d0560-5b19-5ec4-b8db-e1b992e697bc")
+		(property "Sheetname" "Design notes"
+			(at 210 89.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "notes.kicad_sch"
+			(at 210 120.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
