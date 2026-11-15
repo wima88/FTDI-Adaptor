@@ -1,7 +1,3 @@
-import unittest
-
-raise unittest.SkipTest("rev2: PCB layout not started yet (layout.py still holds rev1 placements)")
-
 import json
 import os
 import subprocess
@@ -16,7 +12,7 @@ KPY = os.path.join(KICAD, "bin", "python.exe")
 TESTDIR = os.path.join(BUILD, "pcbtest")  # tests never touch the real (hand-routed) board
 PCB = os.path.join(TESTDIR, "usb_gpio_board.kicad_pcb")
 PRO = os.path.join(TESTDIR, "usb_gpio_board.kicad_pro")
-POWER_NETS = ("GND", "+5V", "+3V3", "+1V8", "VBUS", "VBUS_F", "VCORE", "VPHY", "VPLL")
+POWER_NETS = ("GND", "+5V", "+3V3", "+1V8", "VBUS", "VBUS_F", "VCORE", "VPHY", "VPLL", "VIO")
 USB_NETS = ("USB_D_P", "USB_D_N", "FT_D_P", "FT_D_N")
 
 _state = {}
@@ -150,9 +146,30 @@ class PcbTest(unittest.TestCase):
     def test_jumper_silkscreen(self):
         texts = " ".join(t[1] for t in sexpr.find_all(self.pcb, "gr_text"))
         self.assertIn("ONE SHUNT ONLY", texts)
-        for rail in ("1V8", "3V3", "5V"):
-            self.assertIn(rail, texts)
+        for word in ("1V8", "3V3", "5V", "TGT", "J-Link", "OUT", "IN"):
+            self.assertIn(word, texts)
 
+    def test_core_block_matches_rev1_board(self):
+        """USB / FTDI / power parts sit exactly where they were hand-placed on rev 1."""
+        rev1 = os.path.join(ROOT, "..", "rev1", "usb_gpio_board.kicad_pcb")
+        with open(rev1, encoding="utf-8") as f:
+            old = {}
+            for fp in sexpr.find_all(sexpr.parse(f.read()), "footprint"):
+                ref = next(p[2] for p in sexpr.find_all(fp, "property") if p[1] == "Reference")
+                old[ref] = fp
+        new = self.footprints()
+        core = ["J1", "U1", "U2", "U3", "U4", "U5", "Y1", "F1", "D1"] + [f"FB{i}" for i in (1, 2, 3)]             + [f"R{i}" for i in range(1, 11)] + [f"C{i}" for i in range(1, 26)]
+        for ref in core:
+            a, b = sexpr.find(old[ref], "at"), sexpr.find(new[ref], "at")
+            self.assertAlmostEqual(float(a[1]), float(b[1]), 3, ref)
+            self.assertAlmostEqual(float(a[2]), float(b[2]), 3, ref)
+            self.assertAlmostEqual(float(a[3]) % 360 if len(a) > 3 else 0, float(b[3]) % 360 if len(b) > 3 else 0, 3, ref)
+            self.assertEqual(sexpr.find(old[ref], "layer")[1], sexpr.find(new[ref], "layer")[1], ref)
+
+    def test_connectors_on_right_edge(self):
+        fps = self.footprints()
+        for ref in ("J2", "J3"):
+            self.assertGreater(float(sexpr.find(fps[ref], "at")[1]), 80, ref)
 
 if __name__ == "__main__":
     unittest.main()

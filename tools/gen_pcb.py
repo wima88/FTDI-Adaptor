@@ -29,7 +29,7 @@ PCB = os.path.join(ROOT, "usb_gpio_board.kicad_pcb")
 PRO = os.path.join(ROOT, "usb_gpio_board.kicad_pro")
 ROUTED_MARKERS = ("\t(segment", "\t(via", "\t(arc")
 
-POWER_NETS = ["GND", "+5V", "+3V3", "+1V8", "VBUS", "VBUS_F", "VCORE", "VPHY", "VPLL"]
+POWER_NETS = ["GND", "+5V", "+3V3", "+1V8", "VBUS", "VBUS_F", "VCORE", "VPHY", "VPLL", "VIO"]
 # USB 2.0 HS pair, J1 -> U5 -> 10R -> U1. 0.6 mm / 0.15 mm gap, with the GND pours' 0.3 mm clearance
 # beside it (CPWG) and B.Cu GND below, is ~90 ohm differential on 1.6 mm FR4 (er 4.5, 2D field solve).
 USB_NETS = ["USB_D_P", "USB_D_N", "FT_D_P", "FT_D_N"]
@@ -144,12 +144,16 @@ def build():
             if net:
                 pad.SetNet(nets[net])
         if c["ref"] in layout.PLACEMENT:
-            x, y, rot = layout.PLACEMENT[c["ref"]]
+            x, y, rot, *side = layout.PLACEMENT[c["ref"]]
             fp.SetPosition(pcbnew.VECTOR2I_MM(x, y))
+            if side == ["B"]:  # bottom side: flip first, then the saved (bottom-view) orientation
+                fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
             fp.SetOrientationDegrees(rot)
         else:
             to_pack.setdefault(c["sheet"], []).append(fp)
     for sheet, fps in to_pack.items():
+        if sheet not in layout.PACK_REGIONS:
+            raise RuntimeError(f"no placement for {[f.GetReference() for f in fps]} (sheet {sheet!r})")
         pack(fps, layout.PACK_REGIONS[sheet])
 
     edge = pcbnew.PCB_SHAPE(board)
@@ -160,12 +164,11 @@ def build():
     edge.SetWidth(MM(0.1))
     board.Add(edge)
 
-    for n in range(16):
-        cx, y0 = layout.cell_origin(n)
-        jx, jy, _ = layout.PLACEMENT[f"J{100 + n}"]
-        add_text(board, str(n), cx, y0 + 37.4 - 1.1, 0.9)            # channel number under the cell
-        for i, rail in enumerate(("1V8", "3V3", "5V")):  # shunt-row labels
-            add_text(board, rail, cx, jy + i * 2.54, 0.6, pcbnew.F_Fab)
+    for text, x, y in layout.CELL_LABELS:  # signal name under each cell
+        add_text(board, text, x, y, 0.8)
+    jx, jy = layout.PLACEMENT["J5"][:2]
+    for text, dy in layout.VIO_ROWS:  # VIO jumper row labels
+        add_text(board, text, jx - 3.6, jy + dy, 0.8)
     for text, x, y, size in layout.LEGEND:
         add_text(board, text, x, y, size)
 
