@@ -2199,6 +2199,396 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_02x05_Odd_Even"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 1.27 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_02x05_Odd_Even"
+				(at 1.27 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_2x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_02x05_Odd_Even_1_1"
+				(rectangle
+					(start -1.27 6.35)
+					(end 3.81 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 5.207)
+					(end 2.54 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 2.667)
+					(end 2.54 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 0.127)
+					(end 2.54 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -2.413)
+					(end 2.54 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -4.953)
+					(end 2.54 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 5.08 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -5.08 180)
+					(length 3.81)
+					(name "Pin_10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Mechanical:MountingHole"
 			(pin_names
 				(offset 1.016)
@@ -5928,6 +6318,976 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_02x05_Odd_Even")
+		(at 238.76 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4fcab410-fd71-5264-b732-f5da2cddd70d")
+		(property "Reference" "J6"
+			(at 240.03 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Cortex 10-pin 1.27mm"
+			(at 240.03 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD"
+			(at 238.76 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9133a604-2ca8-5f6d-b43b-5ff71f86e499")
+		)
+		(pin "2"
+			(uuid "a36af81c-4db3-56bd-9a66-6a6b999beadd")
+		)
+		(pin "3"
+			(uuid "cc15118e-891e-5407-aacd-7e839c171507")
+		)
+		(pin "4"
+			(uuid "8c8498d6-6cd7-5d5b-83e0-1d35f093dffe")
+		)
+		(pin "5"
+			(uuid "017f81d7-81f2-52ca-8117-67048c7759b9")
+		)
+		(pin "6"
+			(uuid "549d7809-4dfe-5e71-9e58-a3cdc8f0217c")
+		)
+		(pin "7"
+			(uuid "def45a4b-c046-5d80-9bb0-02cd06debe13")
+		)
+		(pin "8"
+			(uuid "499a66be-a2e4-54f4-ad53-156380949de5")
+		)
+		(pin "9"
+			(uuid "301e826c-b5e7-5966-9599-4890bdc8ef99")
+		)
+		(pin "10"
+			(uuid "7d5b37de-ca9a-5472-b703-1776a0d54b03")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 144.78)
+			(xy 231.14 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e429e5a-ce5b-50aa-b5e9-f657de272cf6")
+	)
+	(global_label "VTREF"
+		(shape bidirectional)
+		(at 231.14 144.78 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "58f32ad5-e280-5f97-8068-b5db23f129c1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 246.38 144.78)
+			(xy 248.92 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69f72b64-b921-53f1-a731-23df5d256ad3")
+	)
+	(global_label "SWDIO"
+		(shape bidirectional)
+		(at 248.92 144.78 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4297ddbd-6dd0-58ec-b84c-422ba46572c2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 147.32)
+			(xy 231.14 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c7792fd-e81b-5fea-b0cd-8d9574f89cf3")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 231.14 147.32 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9a6d5156-6155-5caf-a7be-e75a68e20904")
+		(property "Reference" "#PWR249"
+			(at 224.79 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 227.33 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0d98b668-630b-5ffe-b112-d93dce1ffb40")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR249")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 246.38 147.32)
+			(xy 248.92 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91fd41b4-6ef7-5de4-8d6b-9663ec51f028")
+	)
+	(global_label "SWCLK"
+		(shape bidirectional)
+		(at 248.92 147.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9e54ebbc-2e17-52f0-8145-edbcdbef76d1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 149.86)
+			(xy 231.14 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cb71026-461f-5e50-b201-f795eca5a41c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 231.14 149.86 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "44554507-cab4-5f23-b96b-688980df7116")
+		(property "Reference" "#PWR250"
+			(at 224.79 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 227.33 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c52f2d26-540c-515e-adf1-54d0bc7332c5")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR250")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 246.38 149.86)
+		(uuid "b36467b0-706c-584a-8f0c-d6b8b6a432ad")
+	)
+	(wire
+		(pts
+			(xy 233.68 152.4)
+			(xy 231.14 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc9abd50-8569-5fa7-b877-74185d359d51")
+	)
+	(global_label "UART_RX"
+		(shape bidirectional)
+		(at 231.14 152.4 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7505f7bf-5c67-5c47-9b18-fec14ef86887")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 152.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 246.38 152.4)
+			(xy 248.92 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81b2ecc1-fed6-5e02-b12a-142f023d1961")
+	)
+	(global_label "UART_TX"
+		(shape bidirectional)
+		(at 248.92 152.4 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7affda12-f372-5a5b-9615-26640f1c5a78")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 152.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 154.94)
+			(xy 231.14 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6064b191-68f9-58ed-82c1-d4be11c8d119")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 231.14 154.94 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e05dad6c-d650-56b4-b8b9-2d932dee22a7")
+		(property "Reference" "#PWR251"
+			(at 224.79 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 227.33 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b2795947-bc9f-5dfd-a9e1-d1343779b9fd")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR251")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 246.38 154.94)
+			(xy 248.92 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8648725-02fd-5a61-9d8b-8a26d5d52c38")
+	)
+	(global_label "NRESET"
+		(shape bidirectional)
+		(at 248.92 154.94 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a7231292-feca-583d-a4b6-f10d0e6f4337")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_02x05_Odd_Even")
+		(at 330.2 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e3e2f811-85c0-53c7-a378-8e04faee44ee")
+		(property "Reference" "J7"
+			(at 331.47 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Cortex 10-pin 2.54mm"
+			(at 331.47 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
+			(at 330.2 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eccccdd4-eb04-5cd2-b1fe-5566c2d87325")
+		)
+		(pin "2"
+			(uuid "492abb1e-0228-5654-b327-3cdc08c609b9")
+		)
+		(pin "3"
+			(uuid "4df5437f-a3e2-525b-8e38-b4967244c227")
+		)
+		(pin "4"
+			(uuid "5bd9a50a-aa81-55e3-be54-6c990ba52406")
+		)
+		(pin "5"
+			(uuid "0dc64505-1b9c-535f-9088-253f6dd5fdd7")
+		)
+		(pin "6"
+			(uuid "6b8d3084-8c04-5de3-87c4-805988893e82")
+		)
+		(pin "7"
+			(uuid "9f391034-0568-5ed1-9133-06e15a7387c9")
+		)
+		(pin "8"
+			(uuid "d1791402-f732-55fd-91d8-7d94a3b15b7c")
+		)
+		(pin "9"
+			(uuid "77b5ec00-fde1-523e-ab73-01cb7c1c320d")
+		)
+		(pin "10"
+			(uuid "ed16bcfd-b08d-5704-a245-7c65823edee0")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 325.12 144.78)
+			(xy 322.58 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5dc25c46-27f3-5b26-bab5-472e2dced3d3")
+	)
+	(global_label "VTREF"
+		(shape bidirectional)
+		(at 322.58 144.78 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e919c437-ad80-5824-92f1-2c081f03f478")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 322.58 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 144.78)
+			(xy 340.36 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ee2850c-9e36-523d-b14b-3d76b3ce2c5a")
+	)
+	(global_label "SWDIO"
+		(shape bidirectional)
+		(at 340.36 144.78 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "991180de-19ef-5776-a215-c4ad5f4165af")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 325.12 147.32)
+			(xy 322.58 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f27eb1e8-bc57-5e9f-8d8a-592c14b1a0f1")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 147.32 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "77def813-0bd5-53ec-94e7-79a15b061ee4")
+		(property "Reference" "#PWR252"
+			(at 316.23 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 318.77 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "605a015e-f081-5cb6-a762-ca7352bd4ff1")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR252")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 147.32)
+			(xy 340.36 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de582be0-7ec9-51a0-a26a-53489a3b5e42")
+	)
+	(global_label "SWCLK"
+		(shape bidirectional)
+		(at 340.36 147.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9f5de2d3-a5a9-5083-af16-5a4cdb5da2f8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 325.12 149.86)
+			(xy 322.58 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7b48269-c481-5c63-8750-93b185e90da6")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 149.86 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "07e0f3c4-2c5c-5798-ae16-68a75a7fe8fd")
+		(property "Reference" "#PWR253"
+			(at 316.23 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 318.77 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c2c68d5-8dde-5076-a001-280a9799b3f3")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR253")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 337.82 149.86)
+		(uuid "ae416616-f3a8-54a6-bc5b-b8d8a5109ef5")
+	)
+	(wire
+		(pts
+			(xy 325.12 152.4)
+			(xy 322.58 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9530d5f-7da8-582c-ad0b-cb3cb83b4f7c")
+	)
+	(global_label "UART_RX"
+		(shape bidirectional)
+		(at 322.58 152.4 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a95e24b2-58f0-5569-92d7-fca44f95046e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 322.58 152.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 152.4)
+			(xy 340.36 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ef3a09b-858e-5a4d-b600-45908ebe13fe")
+	)
+	(global_label "UART_TX"
+		(shape bidirectional)
+		(at 340.36 152.4 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ea9445a8-7230-5e42-9493-4bd7f459cd4e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 152.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 325.12 154.94)
+			(xy 322.58 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3892720-24cc-5a72-807f-aa9f63e364ac")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 154.94 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "33021b11-2ff9-5c95-bb2c-5f34bf580670")
+		(property "Reference" "#PWR254"
+			(at 316.23 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 318.77 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d77d1ef6-d1cf-5eb6-a66b-8fd6e76c433f")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR254")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 154.94)
+			(xy 340.36 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78b4bba2-31b6-5927-ae5b-024e11d88663")
+	)
+	(global_label "NRESET"
+		(shape bidirectional)
+		(at 340.36 154.94 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "64199497-c97d-5038-88e0-3f64e511a2f3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Mechanical:MountingHole")
 		(at 30.48 220.98 0)
 		(unit 1)
@@ -6146,7 +7506,7 @@
 		)
 		(uuid "f3c25c15-d84b-5a25-98ad-d5a164c1c7f7")
 	)
-	(text "J2 = J-Link 20-pin (keyed IDC box header). 1 VTref, 5 UART_TX (J-Link VCOM TX position),\n7 SWDIO, 9 SWCLK, 15 nRESET, 17 UART_RX (J-Link VCOM RX position), even pins GND.\nThe universal J-Link / Tag-Connect adapter plugs straight in: its JL.TX/JL.RX jumpers\nbring the UART out on Cortex pins 8 (to target RX) and 7 (from target TX).\nJ3 = IO: odd pins 1-9 OUT0-4, 11-19 IN0-4, even pins GND."
+	(text "J2 = J-Link 20-pin (keyed IDC box header). 1 VTref, 5 UART_TX (J-Link VCOM TX position),\n7 SWDIO, 9 SWCLK, 15 nRESET, 17 UART_RX (J-Link VCOM RX position), even pins GND.\nThe universal J-Link / Tag-Connect adapter plugs straight in: its JL.TX/JL.RX jumpers\nbring the UART out on Cortex pins 8 (to target RX) and 7 (from target TX).\nJ3 = IO: odd pins 1-9 OUT0-4, 11-19 IN0-4, even pins GND.\nJ6 (1.27 mm) / J7 (2.54 mm) = Cortex 10-pin, same pinout as the adapter's 10-pin outputs:\n1 VTref, 2 SWDIO, 4 SWCLK, 7 UART_RX (from target TX), 8 UART_TX (to target RX), 10 nRESET,\n3/5/9 GND, 6 SWO n/c. J2/J6/J7 are in parallel - connect ONE target at a time."
 		(exclude_from_sim no)
 		(at 30.48 195.58 0)
 		(effects

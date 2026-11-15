@@ -59,6 +59,9 @@ The FT4232H would remove the profiles but costs about twice as much; rejected.
 - **Connectors:** J2 = J-Link 20-pin keyed IDC header (1 VTref, 5 UART_TX, 7 SWDIO, 9 SWCLK,
   15 nRESET, 17 UART_RX, even = GND) so the universal J-Link/Tag-Connect adapter plugs straight in.
   J3 = IO 2x10 (odd 1-9 OUT0-4, 11-19 IN0-4, even GND).
+  J6 (1.27 mm, SMD) and J7 (2.54 mm, keyed box header) = Cortex 10-pin with the same pinout as the
+  adapter's 10-pin outputs: 1 VTref, 2 SWDIO, 4 SWCLK, 7 UART_RX, 8 UART_TX, 10 nRESET, 3/5/9 GND,
+  6 SWO n/c. J2/J6/J7 are wired in parallel: connect one target at a time.
 - **Unchanged from rev 1:** USB-C, CC resistors, USBLC6, polyfuse, ferrites, AMS1117 3.3/1.8 V with
   tantalum output caps, FTDI support circuit, 93LC56B EEPROM, 0603/0805 hand-solder footprints.
 
@@ -83,10 +86,12 @@ To buy:
 - 2N7002 (SOT-23) x1.
 - 2x10 keyed IDC box header (J-Link) x1.
 - 2x10 and 2x4 2.54 mm pin headers (or snap from a strip).
+- 2x5 1.27 mm SMD shrouded header (J6), e.g. Samtec FTSH-105-01-L-DV-K or CNC Tech 3220-10-0300-00.
+- 2x5 2.54 mm keyed IDC box header (J7).
 
 ## Open items
 
-1. PCB: `tools/layout.py` still holds rev 1 placements; PCB tests are skipped until layout starts.
+1. PCB: placed, 100 x 94 mm; USB pair routed (copied from rev 1); the rest to be hand-routed.
 2. Port the rev 1 hack tools (laptop `~/mcxn-swd`: flash.sh, mcxn_flash.tcl, boardio.py) into
    `software/` with the rev 2 OpenOCD config.
 3. Optional: 4-line ESD arrays (DT1140-04LP, 5 in stock) on the target lines; left out for now.

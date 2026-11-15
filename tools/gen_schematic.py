@@ -285,6 +285,14 @@ def vio_connectors():
           **{str(p): "GND" for p in range(2, 21, 2)}}
     s.place("Connector_Generic:Conn_02x10_Odd_Even", "J3", "IO 2x10",
             "Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical", at(150, 150), 0, io)
+    # Cortex 10-pin, as on the universal J-Link adapter's 10-pin outputs (UART via its JL.TX/JL.RX
+    # jumpers: 7 = from target TX, 8 = to target RX). Pin 6 SWO not used. J6 1.27 mm, J7 2.54 mm.
+    cortex = {"1": "VTREF", "2": "SWDIO", "3": "GND", "4": "SWCLK", "5": "GND", "7": "UART_RX",
+              "8": "UART_TX", "9": "GND", "10": "NRESET"}
+    s.place("Connector_Generic:Conn_02x05_Odd_Even", "J6", "Cortex 10-pin 1.27mm",
+            "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD", at(240, 150), 0, cortex, nc=("6",))
+    s.place("Connector_Generic:Conn_02x05_Odd_Even", "J7", "Cortex 10-pin 2.54mm",
+            "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical", at(330, 150), 0, cortex, nc=("6",))
     for i in range(4):
         s.place("Mechanical:MountingHole", f"H{i + 1}", "M3", "MountingHole:MountingHole_3.2mm_M3",
                 at(30 + i * 15, 220), 0)
@@ -298,7 +306,10 @@ def vio_connectors():
            "7 SWDIO, 9 SWCLK, 15 nRESET, 17 UART_RX (J-Link VCOM RX position), even pins GND.\n"
            "The universal J-Link / Tag-Connect adapter plugs straight in: its JL.TX/JL.RX jumpers\n"
            "bring the UART out on Cortex pins 8 (to target RX) and 7 (from target TX).\n"
-           "J3 = IO: odd pins 1-9 OUT0-4, 11-19 IN0-4, even pins GND.", at(30, 195), size=1.27)
+           "J3 = IO: odd pins 1-9 OUT0-4, 11-19 IN0-4, even pins GND.\n"
+           "J6 (1.27 mm) / J7 (2.54 mm) = Cortex 10-pin, same pinout as the adapter's 10-pin outputs:\n"
+           "1 VTref, 2 SWDIO, 4 SWCLK, 7 UART_RX (from target TX), 8 UART_TX (to target RX), 10 nRESET,\n"
+           "3/5/9 GND, 6 SWO n/c. J2/J6/J7 are in parallel - connect ONE target at a time.", at(30, 195), size=1.27)
     return s
 
 
