@@ -76,7 +76,7 @@ class PcbTest(unittest.TestCase):
             pro = json.load(f)
         classes = {c["name"]: c for c in pro["net_settings"]["classes"]}
         self.assertGreaterEqual(classes["Power"]["track_width"], 0.5)
-        self.assertEqual((classes["Default"]["track_width"], classes["Default"]["clearance"]), (0.127, 0.127))
+        self.assertEqual((classes["Default"]["track_width"], classes["Default"]["clearance"]), (0.127, 0.15))
         patterns = {p["pattern"]: p["netclass"] for p in pro["net_settings"]["netclass_patterns"]}
         for net in POWER_NETS:
             self.assertEqual(patterns.get(net), "Power", net)

@@ -34855,8 +34855,8 @@
 		(uuid "ca144863-1541-4b41-80d9-296d569c17e3")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)
@@ -34866,8 +34866,8 @@
 		(uuid "1c780b2c-dc0f-4374-bfa0-4892e58a0352")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)
@@ -34877,8 +34877,8 @@
 		(uuid "f6804179-c306-40e7-ab31-5ee31d8c505c")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)
@@ -34888,8 +34888,8 @@
 		(uuid "040e6a48-23ec-46bd-87b5-6f1f2228a3ac")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)
@@ -34899,8 +34899,8 @@
 		(uuid "74054552-22b4-499e-99ea-88bc624ac77e")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)
@@ -34910,8 +34910,8 @@
 		(uuid "d9c67642-b4c4-4588-a7b0-e54555aa9fe9")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)
@@ -34921,140 +34921,8 @@
 		(uuid "df2217c4-bb5a-4da2-a002-9725935fe175")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "SWDIO"
-		(at 42.0875 31.25 0)
-		(layer "F.SilkS")
-		(uuid "68d055b9-f3e9-4b63-916a-c8629395b11d")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "OUT1"
-		(at 42.0875 58.45 0)
-		(layer "F.SilkS")
-		(uuid "cd4e7458-a797-48ec-a602-1928781539c3")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "IN1"
-		(at 42.0875 78.65 0)
-		(layer "F.SilkS")
-		(uuid "d76bbea1-7534-4df7-b254-776e28caef1c")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "TX"
-		(at 48.6875 31.25 0)
-		(layer "F.SilkS")
-		(uuid "ad9ec601-22bb-4425-9cc5-9d7959348ed5")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "OUT2"
-		(at 48.6875 58.45 0)
-		(layer "F.SilkS")
-		(uuid "9162c773-5f41-4ca8-bf71-b8f819a0d6cc")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "IN2"
-		(at 48.6875 78.65 0)
-		(layer "F.SilkS")
-		(uuid "cd80429c-b63a-4b0e-8907-ba40ae574965")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "RX"
-		(at 55.2875 31.25 0)
-		(layer "F.SilkS")
-		(uuid "15b9d086-f79c-4421-a9ef-e340b0aa3c18")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "OUT3"
-		(at 55.2875 58.45 0)
-		(layer "F.SilkS")
-		(uuid "fc1e9016-669b-4550-9eda-fd741620b173")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "IN3"
-		(at 55.2875 78.65 0)
-		(layer "F.SilkS")
-		(uuid "99d0464e-868d-458d-96b7-9b038f413ea4")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "RST"
-		(at 61.8875 31.25 0)
-		(layer "F.SilkS")
-		(uuid "c7b6ebc2-e9a2-469a-9739-5cfc58da7204")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "OUT4"
-		(at 61.8875 58.45 0)
-		(layer "F.SilkS")
-		(uuid "5966e565-10c7-47c9-bdff-fa9eb97953dd")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "IN4"
-		(at 61.8875 78.65 0)
-		(layer "F.SilkS")
-		(uuid "f98ff072-e8ef-401f-9aa0-b254a9ca797e")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)
@@ -35069,10 +34937,142 @@
 			)
 		)
 	)
+	(gr_text "SWDIO"
+		(at 42.0875 31.25 0)
+		(layer "F.SilkS")
+		(uuid "68d055b9-f3e9-4b63-916a-c8629395b11d")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "OUT1"
+		(at 42.0875 58.45 0)
+		(layer "F.SilkS")
+		(uuid "cd4e7458-a797-48ec-a602-1928781539c3")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "IN1"
+		(at 42.0875 78.65 0)
+		(layer "F.SilkS")
+		(uuid "d76bbea1-7534-4df7-b254-776e28caef1c")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "TX"
+		(at 48.6875 31.25 0)
+		(layer "F.SilkS")
+		(uuid "ad9ec601-22bb-4425-9cc5-9d7959348ed5")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "OUT2"
+		(at 48.6875 58.45 0)
+		(layer "F.SilkS")
+		(uuid "9162c773-5f41-4ca8-bf71-b8f819a0d6cc")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "IN2"
+		(at 48.6875 78.65 0)
+		(layer "F.SilkS")
+		(uuid "cd80429c-b63a-4b0e-8907-ba40ae574965")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "RX"
+		(at 55.2875 31.25 0)
+		(layer "F.SilkS")
+		(uuid "15b9d086-f79c-4421-a9ef-e340b0aa3c18")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "OUT3"
+		(at 55.2875 58.45 0)
+		(layer "F.SilkS")
+		(uuid "fc1e9016-669b-4550-9eda-fd741620b173")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "IN3"
+		(at 55.2875 78.65 0)
+		(layer "F.SilkS")
+		(uuid "99d0464e-868d-458d-96b7-9b038f413ea4")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
 	(gr_text "J7 Cortex 2.54  7 RX 8 TX"
 		(at 61.75 90.9 0)
 		(layer "F.SilkS")
 		(uuid "2f67e753-736a-4520-8b9b-40ad552f66eb")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "RST"
+		(at 61.8875 31.25 0)
+		(layer "F.SilkS")
+		(uuid "c7b6ebc2-e9a2-469a-9739-5cfc58da7204")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "OUT4"
+		(at 61.8875 58.45 0)
+		(layer "F.SilkS")
+		(uuid "5966e565-10c7-47c9-bdff-fa9eb97953dd")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+		)
+	)
+	(gr_text "IN4"
+		(at 61.8875 78.65 0)
+		(layer "F.SilkS")
+		(uuid "f98ff072-e8ef-401f-9aa0-b254a9ca797e")
 		(effects
 			(font
 				(size 0.9 0.9)
