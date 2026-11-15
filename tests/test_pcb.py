@@ -85,7 +85,7 @@ class PcbTest(unittest.TestCase):
             pro = json.load(f)
         usb = {c["name"]: c for c in pro["net_settings"]["classes"]}["USB"]
         # ~90 ohm differential, edge-coupled CPWG on 1.6 mm FR4 with the pours' 0.3 mm clearance
-        self.assertEqual((usb["diff_pair_width"], usb["diff_pair_gap"], usb["track_width"]), (0.6, 0.15, 0.6))
+        self.assertEqual((usb["diff_pair_width"], usb["diff_pair_gap"], usb["track_width"]), (0.2, 0.3, 0.2))
         patterns = {p["pattern"]: p["netclass"] for p in pro["net_settings"]["netclass_patterns"]}
         for net in USB_NETS:
             self.assertEqual(patterns.get(net), "USB", net)

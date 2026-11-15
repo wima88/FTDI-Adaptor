@@ -30,8 +30,8 @@ PRO = os.path.join(ROOT, "usb_gpio_board.kicad_pro")
 ROUTED_MARKERS = ("\t(segment", "\t(via", "\t(arc")
 
 POWER_NETS = ["GND", "+5V", "+3V3", "+1V8", "VBUS", "VBUS_F", "VCORE", "VPHY", "VPLL", "VIO"]
-# USB 2.0 HS pair, J1 -> U5 -> 10R -> U1. 0.6 mm / 0.15 mm gap, with the GND pours' 0.3 mm clearance
-# beside it (CPWG) and B.Cu GND below, is ~90 ohm differential on 1.6 mm FR4 (er 4.5, 2D field solve).
+# USB 2.0 HS pair, J1 -> U5 -> 10R -> U1. Routed as on rev 1: 0.2 mm, 0.3 mm gap (fits the 0.5 mm
+# FTDI pitch). Not 90 ohm on 2-layer 1.6 mm, but the run is ~15 mm, short against HS edges.
 USB_NETS = ["USB_D_P", "USB_D_N", "FT_D_P", "FT_D_N"]
 MM = pcbnew.FromMM
 # JLCPCB 2-layer standard process (min track 0.127 mm = 5 mil)
@@ -191,7 +191,7 @@ def write_rules():
             "track_width": 0.2, "via_diameter": 0.6, "via_drill": 0.3, "wire_width": 6, "priority": 2147483647}
     ns["classes"] = [dict(base, name="Default"),
                      dict(base, name="Power", track_width=0.5, via_diameter=0.8, via_drill=0.4, priority=0),
-                     dict(base, name="USB", track_width=0.6, diff_pair_width=0.6, diff_pair_gap=0.15, priority=1)]
+                     dict(base, name="USB", track_width=0.2, diff_pair_width=0.2, diff_pair_gap=0.3, priority=1)]
     ns["netclass_patterns"] = ([{"netclass": "Power", "pattern": n} for n in POWER_NETS]
                                + [{"netclass": "USB", "pattern": n} for n in USB_NETS])
     ns.setdefault("meta", {"version": 4})
