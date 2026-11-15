@@ -684,6 +684,7 @@
 		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "06aa74dc-2d4f-48d7-b8b1-184c5374a570")
 		(at 18.25 21.6)
@@ -14214,6 +14215,7 @@
 		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "633f9bd0-59dd-41f0-8632-f9503913f690")
 		(at 18.25 23.6)
@@ -15195,6 +15197,7 @@
 		)
 	)
 	(footprint "Package_QFP:LQFP-64_10x10mm_P0.5mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "6c3e0e87-0bf4-4225-b9fe-9336123ddea2")
 		(at 29.025 23.05)
@@ -17929,6 +17932,7 @@
 		)
 	)
 	(footprint "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "82de952b-387a-4fa8-b5d9-5f023a2ee92b")
 		(at 4.6 22 -90)
@@ -26011,6 +26015,7 @@
 		)
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-6"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "cabcfb39-c165-4123-bfab-d0246f6597d6")
 		(at 13.1875 22.5 180)
