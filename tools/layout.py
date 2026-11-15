@@ -33,7 +33,7 @@ PLACEMENT = {
     "J2": (89.0, 14.0, 0),   # J-Link 20-pin keyed IDC box header
     "J3": (88.0, 45.0, 0),   # IO 2x10
     "J5": (12.0, 58.0, 0),   # VIO selector 2x4
-    "J6": (58.0, 85.0, 90),  # Cortex 10-pin 1.27 mm SMD (origin = centre)
+    "J6": (55.46, 85.635, 90),  # Cortex 10-pin 1.27 mm THT pin header (origin = pin 1)
     "J7": (72.0, 86.0, 90),  # Cortex 10-pin 2.54 mm keyed IDC box header (origin = pin 1)
     # --- VIO block --------------------------------------------------------------------------------
     "R500": (20.5, 57.5, 0), "C500": (20.5, 59.8, 0), "C501": (20.5, 62.1, 0),
