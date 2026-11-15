@@ -3571,7 +3571,7 @@
 		)
 		(uuid "db57fd4d-a840-5e2b-b22d-94086f9dff80")
 	)
-	(global_label "SWDIO_A"
+	(global_label "SWDIO_DI"
 		(shape bidirectional)
 		(at 243.84 96.52 0)
 		(fields_autoplaced yes)
@@ -3581,7 +3581,7 @@
 			)
 			(justify left)
 		)
-		(uuid "871c0786-b4a1-5b09-bf8f-367d133717a9")
+		(uuid "df14c54f-03eb-5c31-9964-6a28d5d9dcef")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 96.52 0)
 			(hide yes)
@@ -3704,7 +3704,7 @@
 		)
 		(uuid "9d533f49-3c5f-5980-ae7c-9979440d17f6")
 	)
-	(global_label "NRST_DRV"
+	(global_label "OUT4_I"
 		(shape bidirectional)
 		(at 243.84 101.6 0)
 		(fields_autoplaced yes)
@@ -3714,7 +3714,7 @@
 			)
 			(justify left)
 		)
-		(uuid "eb83d84c-a436-594c-ba5a-2f9c68c482d9")
+		(uuid "7c8f0a9b-0906-5a43-a61c-b1f7f5f37489")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 101.6 0)
 			(hide yes)
@@ -3803,7 +3803,7 @@
 		)
 		(uuid "c1acea45-0f1c-5bac-a01a-400f6f3f7149")
 	)
-	(global_label "OUT4_I"
+	(global_label "NRST_DRV"
 		(shape bidirectional)
 		(at 243.84 109.22 0)
 		(fields_autoplaced yes)
@@ -3813,7 +3813,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ffe94ec4-4f6a-543d-a077-46598cf1f2d1")
+		(uuid "c4e7e8df-d9c5-5ce5-a09b-a1ebf1201748")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 109.22 0)
 			(hide yes)
@@ -9719,7 +9719,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "2.2k"
 			(at 332.74 140.97 0)
 			(effects
 				(font
@@ -9861,7 +9861,7 @@
 			)
 		)
 	)
-	(text "CHANNEL A (MPSSE)            CHANNEL B (UART, ttyUSB)\nADBUS0 SWCLK                 BDBUS0 TXD -> UART_TX\nADBUS1 SWDIO out (via 1k)    BDBUS1 RXD <- UART_RX\nADBUS2 SWDIO in\nADBUS3 IN4      (input only: JTAG TMS, unused in SWD)\nADBUS4 nRESET   (high = pull target reset low, Q1)\nADBUS5 SWDIO_OE (high = board drives SWDIO)\nADBUS6 TGT_OE   (high = outputs/SWD enabled; R1 holds it low)\nADBUS7 OUT4     ACBUS0-3 OUT0-3     ACBUS4-7 IN0-3"
+	(text "CHANNEL A (MPSSE)            CHANNEL B (UART, ttyUSB)\nADBUS0 SWCLK                 BDBUS0 TXD -> UART_TX\nADBUS1 SWDIO out (via 1k)    BDBUS1 RXD <- UART_RX\nADBUS2 SWDIO in (via 1k R307: RTS# output in UART mode)\nADBUS3 IN4      (input only: JTAG TMS, unused in SWD)\nADBUS4 OUT4     (DTR# idles HIGH in UART mode - harmless, gated by TGT_OE)\nADBUS5 SWDIO_OE (high = board drives SWDIO)\nADBUS6 TGT_OE   (high = outputs/SWD enabled; R1 holds it low)\nADBUS7 nRESET   (high = pull target reset low, Q1; RI# = input in UART mode)\nACBUS0-3 OUT0-3     ACBUS4-7 IN0-3 (via 1k R120-R124)"
 		(exclude_from_sim no)
 		(at 299.72 160.02 0)
 		(effects

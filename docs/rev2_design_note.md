@@ -30,14 +30,14 @@ The FT4232H would remove the profiles but costs about twice as much; rejected.
 |---|---|---|---|
 | ADBUS0 | 16 | SWCLK | gated by TGT_OE |
 | ADBUS1 | 17 | SWDIO out | through 1k (R304) onto the SWDIO node |
-| ADBUS2 | 18 | SWDIO in | reads the node |
-| ADBUS3 | 19 | IN4 | input only (JTAG TMS, unused in SWD) |
-| ADBUS4 | 21 | nRESET drive | high = Q1 pulls target reset low |
+| ADBUS2 | 18 | SWDIO in | reads the node through 1k (R307) |
+| ADBUS3 | 19 | IN4 | input only (JTAG TMS, unused in SWD), through 1k (R124) |
+| ADBUS4 | 21 | OUT4 | DTR# in UART mode idles high: harmless, gated by TGT_OE |
 | ADBUS5 | 22 | SWDIO_OE | high = board drives SWDIO |
-| ADBUS6 | 23 | TGT_OE | master enable, R1 10k pull-down |
-| ADBUS7 | 24 | OUT4 | |
+| ADBUS6 | 23 | TGT_OE | master enable, R1 2.2k pull-down |
+| ADBUS7 | 24 | nRESET drive | high = Q1 pulls target reset low; RI# = input in UART mode |
 | ACBUS0-3 | 26-29 | OUT0-3 | |
-| ACBUS4-7 | 30, 32-34 | IN0-3 | |
+| ACBUS4-7 | 30, 32-34 | IN0-3 | through 1k (R120-R123) |
 | BDBUS0 | 38 | UART TX | |
 | BDBUS1 | 39 | UART RX | |
 
@@ -46,9 +46,15 @@ The FT4232H would remove the profiles but costs about twice as much; rejected.
 - **Translators:** SN74LVC1T45 on every target line (14), A side +3V3, B side VIO. Works 1.65-5.5 V
   both sides and goes Hi-Z (Ioff) when VIO is absent.
 - **Power-up safety:** FTDI pins are inputs with ~75k pull-ups until configured, so everything that
-  could drive the target is gated by TGT_OE (74LVC1G08, R1 pull-down): outputs and SWCLK stay low,
-  SWDIO stays an input. Host order: set levels and SWDIO_OE, then raise TGT_OE.
+  could drive the target is gated by TGT_OE (74LVC1G08, R1 2.2k pull-down): outputs and SWCLK stay
+  low, SWDIO stays an input. Host order: set levels and SWDIO_OE, then raise TGT_OE.
+- **Channel A in UART mode** (blank EEPROM, before OpenOCD/pyftdi open it, after pyftdi closes it):
+  ADBUS0 TXD, ADBUS2 RTS#, ADBUS4 DTR# are push-pull outputs idling HIGH. Pin map chosen so this is
+  harmless (schematic review 2026-11-15): nRESET is on ADBUS7 (RI#, input) so DTR# can't hold the
+  target in reset; ADBUS0 and ADBUS4 only reach gates blocked by TGT_OE; ADBUS2 reads SWDIO through
+  1k (R307) so RTS# can't fight U311. IN0-4 also have 1k (R120-R124) between shifter and FTDI.
 - **SWDIO:** FTDI resistor trick on the 3.3 V side plus one 1T45 whose DIR = SWDIO_OE AND TGT_OE.
+  100k pull-up to VIO (R308) so the line idles high and U311's B input never floats.
 - **nRESET:** open drain through a 2N7002 (Q1) with a 10k gate pull-down; never drives high.
 - **UART TX is not gated** so a plain serial terminal works without TGT_OE; it idles high.
   RX has a 100k pull-up to VIO.
@@ -56,6 +62,8 @@ The FT4232H would remove the profiles but costs about twice as much; rejected.
 - **Outputs:** 220R series, 100k pull-down, LED shows the commanded state.
 - **VIO:** one 2x4 checkerboard jumper, rows 1V8 / 3V3 / 5V / TGT (VTref from J2 pin 1). A shunt in
   any orientation selects exactly one source. 10k bleed, VIO LED (D2), TGT_OE LED (D3).
+  D2 is driven at 3.3 V by a spare 1T45 (U500, A side on VIO) so it lights at any VIO 1.65-5.5 V;
+  a green LED straight on VIO would stay dark at 1.8 V.
 - **Connectors:** J2 = J-Link 20-pin keyed IDC header (1 VTref, 5 UART_TX, 7 SWDIO, 9 SWCLK,
   15 nRESET, 17 UART_RX, even = GND) so the universal J-Link/Tag-Connect adapter plugs straight in.
   J3 = IO 2x10 (odd 1-9 OUT0-4, 11-19 IN0-4, even GND).
@@ -71,14 +79,15 @@ The FT4232H would remove the profiles but costs about twice as much; rejected.
 ftdi layout_init 0x0000 0x0ff3
 ftdi layout_signal SWD_EN -data 0
 ftdi layout_signal SWDIO_OE -data 0x0020
-ftdi layout_signal nSRST -ndata 0x0010
+ftdi layout_signal nSRST -ndata 0x0080
 ftdi layout_signal TGT_OE -data 0x0040
+reset_config srst_only srst_push_pull
 ```
 
 ## Parts (from `passive-inventory-2026-11-15.csv`)
 
-Reused from the rev 1 stock (Location 02): all resistors and caps (100nF: 50 of ~400 on hand),
-LEDs, 1T45 (14 of 20), 1G08 (7 of 20), regulators, USB parts, crystal, shunts. The FT2232HL and
+Reused from the rev 1 stock (Location 02): all resistors and caps (100nF: 52 of ~400 on hand),
+LEDs, 1T45 (15 of 20), 1G08 (7 of 20), regulators, USB parts, crystal, shunts. The FT2232HL and
 93LC56B are taken off the rev 1 board. None of the Location 01 parts fit (60 V P-FET, 5 A fuse,
 12 V zener, SMCJ26 TVS, 4-pin connector, 5 mm LEDs).
 

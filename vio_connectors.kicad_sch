@@ -1305,6 +1305,302 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Logic_LevelTranslator:SN74LVC1T45DBV"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -6.35 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74LVC1T45DBV"
+				(at 3.81 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+				(at 0 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf"
+				(at -22.86 -16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Single-Bit Dual-Supply Bus Transceiver With Configurable Voltage Translation and 3-State Outputs, SOT-23-6"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Level-Shifter CMOS-TTL-Translation"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SN74LVC1T45DBV_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy -2.54 1.016)
+						(xy -0.762 1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 0)
+						(xy -0.762 2.032)
+						(xy 1.016 1.016)
+						(xy -0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 -1.016)
+						(xy -2.54 -1.016)
+						(xy -2.54 0)
+						(xy -4.572 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.016)
+						(xy 2.794 1.016)
+						(xy 2.794 0)
+						(xy 4.064 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0)
+						(xy 1.016 -1.778)
+						(xy 1.016 -2.032)
+						(xy -0.762 -1.016)
+						(xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 0)
+						(xy 2.794 -1.016)
+						(xy 1.016 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SN74LVC1T45DBV_1_1"
+				(pin power_in line
+					(at -2.54 10.16 270)
+					(length 2.54)
+					(name "VCCA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "DIR"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 10.16 270)
+					(length 2.54)
+					(name "VCCB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:LED"
 			(pin_numbers
 				(hide yes)
@@ -3701,6 +3997,696 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 124.46 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c3ed2b2-6f15-5bdd-9802-61df222d9beb")
+		(property "Reference" "C502"
+			(at 127 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 127 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 125.4252 102.87 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 99.06 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "edcb9eb5-f17b-5866-b439-fbf5aa29e4dd")
+		)
+		(pin "2"
+			(uuid "3fecaa47-7f2b-590e-938f-b5297d424dfa")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "C502")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 124.46 95.25)
+			(xy 124.46 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5adab08-e61f-5c94-a902-f06b707d1008")
+	)
+	(global_label "VIO"
+		(shape bidirectional)
+		(at 124.46 92.71 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4cf8880d-cc30-5555-97ff-a585008017e2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 124.46 92.71 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 124.46 102.87)
+			(xy 124.46 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d0b5c12-fc6b-5eda-a852-66291cc17548")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 124.46 105.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "139d8100-4385-595d-8051-26a86b231d0d")
+		(property "Reference" "#PWR228"
+			(at 124.46 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 124.46 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 124.46 105.41 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 105.41 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e59f13cd-87f7-5a2a-bee1-477986eef50b")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR228")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Logic_LevelTranslator:SN74LVC1T45DBV")
+		(at 160.02 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "901e3d95-f23b-5a02-aab9-4a5216f25247")
+		(property "Reference" "U500"
+			(at 153.67 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SN74LVC1T45DBV"
+			(at 163.83 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 160.02 110.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf"
+			(at 137.16 115.57 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eba93dda-31a0-5976-afbf-07e457064abe")
+		)
+		(pin "2"
+			(uuid "4a26aebb-2879-528c-8e65-a08e5dddc9d1")
+		)
+		(pin "3"
+			(uuid "7925f52c-f2d2-5f14-bc50-4970b58b53cd")
+		)
+		(pin "4"
+			(uuid "a6992142-9f7b-5d3e-bf52-a2655fb9bdea")
+		)
+		(pin "5"
+			(uuid "a38e8152-8865-54a8-bbf9-972ab0720a09")
+		)
+		(pin "6"
+			(uuid "2bb8880a-679f-5836-8872-deca73d19fc9")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "U500")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 157.48 88.9)
+			(xy 157.48 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85ce4483-a68f-5dc2-974c-108b16f0f3bf")
+	)
+	(global_label "VIO"
+		(shape bidirectional)
+		(at 157.48 86.36 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "85be85e0-658e-59e3-90ef-3cdbb900df48")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 157.48 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 160.02 109.22)
+			(xy 160.02 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e7b9315-3396-5c68-b81b-b2f722938e7e")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 160.02 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "344cca7b-b64f-5648-9174-7e34f65b33ec")
+		(property "Reference" "#PWR229"
+			(at 160.02 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 160.02 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ae00a285-2444-591d-9a7d-b82c7b756a1a")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR229")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 149.86 99.06)
+			(xy 147.32 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9d55be2-2d1e-5399-ac78-bf03514c13a5")
+	)
+	(global_label "VIO"
+		(shape bidirectional)
+		(at 147.32 99.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4c99152e-4947-5456-b5f8-aa88c460ce1c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 147.32 99.06 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 170.18 99.06)
+			(xy 172.72 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23abcecc-dc30-5b9b-9c9c-8d582ac047e4")
+	)
+	(global_label "VIO_OK"
+		(shape bidirectional)
+		(at 172.72 99.06 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3329a2da-b0fc-5fea-965f-71b8554b3767")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 172.72 99.06 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 149.86 104.14)
+			(xy 147.32 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4fc25a75-2f98-56d1-86ad-f669ea308d58")
+	)
+	(global_label "VIO"
+		(shape bidirectional)
+		(at 147.32 104.14 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c7e469b9-e8de-5d05-8433-64383cb4be2d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 147.32 104.14 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 88.9)
+			(xy 162.56 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "909c98e2-2f75-50cc-8991-b8cb450d0aeb")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 162.56 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b46129d1-fba4-56f6-b1aa-b46261fb2082")
+		(property "Reference" "#PWR230"
+			(at 162.56 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 162.56 82.804 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 162.56 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "06b5907f-bf5f-5148-8284-fae6fd5b5939")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR230")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 190.5 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "454b9f54-0835-569b-be4e-7acc1693a7b2")
+		(property "Reference" "C503"
+			(at 193.04 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 193.04 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 191.4652 102.87 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 99.06 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dc8b87d4-82a0-5238-bb9a-ac9f3d7822e1")
+		)
+		(pin "2"
+			(uuid "e055736b-23b6-5e3a-b5bc-9f7d46e1b4fe")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "C503")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 190.5 95.25)
+			(xy 190.5 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77846cb9-d456-5c0a-b9bf-943d79f0fbba")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 190.5 92.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "29136f9d-9bf7-5571-8a83-4d2876b82ee3")
+		(property "Reference" "#PWR231"
+			(at 190.5 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 190.5 89.154 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 190.5 92.71 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 92.71 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a57da6ef-3ded-55ae-afed-6a0bfdd1f6e9")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR231")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 190.5 102.87)
+			(xy 190.5 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f0e84df-8c10-550a-8401-8870f830d588")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 190.5 105.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0e1e5927-511c-5733-b391-e45865554fbc")
+		(property "Reference" "#PWR232"
+			(at 190.5 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 190.5 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 190.5 105.41 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 105.41 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3f79b91b-946f-5217-929e-d139c866ac6a")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
+					(reference "#PWR232")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 154.94 60.96 0)
 		(unit 1)
@@ -3771,7 +4757,7 @@
 		)
 		(uuid "e38dd980-319d-5081-9218-f381a9a3d268")
 	)
-	(global_label "VIO"
+	(global_label "VIO_OK"
 		(shape bidirectional)
 		(at 154.94 54.61 90)
 		(fields_autoplaced yes)
@@ -3781,7 +4767,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f250ba47-3059-50ce-acc4-ffad7517ef17")
+		(uuid "54011e03-bfca-54a7-b80f-0821d5e68762")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 154.94 54.61 0)
 			(hide yes)
@@ -3905,8 +4891,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "139d8100-4385-595d-8051-26a86b231d0d")
-		(property "Reference" "#PWR228"
+		(uuid "7b64383b-8c8d-513b-8f5f-97c33ce308c2")
+		(property "Reference" "#PWR233"
 			(at 162.56 60.96 0)
 			(hide yes)
 			(effects
@@ -3942,12 +4928,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e59f13cd-87f7-5a2a-bee1-477986eef50b")
+			(uuid "f91c13c4-b7a5-50e9-a972-6e6f76c37b6f")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR228")
+					(reference "#PWR233")
 					(unit 1)
 				)
 			)
@@ -4191,8 +5177,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "344cca7b-b64f-5648-9174-7e34f65b33ec")
-		(property "Reference" "#PWR229"
+		(uuid "aa8c2f6f-4360-55bb-a3a3-7cb976bd9dfa")
+		(property "Reference" "#PWR234"
 			(at 203.2 60.96 0)
 			(hide yes)
 			(effects
@@ -4228,12 +5214,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ae00a285-2444-591d-9a7d-b82c7b756a1a")
+			(uuid "cb34b380-8bb0-53f5-a92a-c2b48c0c8c2d")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR229")
+					(reference "#PWR234")
 					(unit 1)
 				)
 			)
@@ -4444,8 +5430,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b46129d1-fba4-56f6-b1aa-b46261fb2082")
-		(property "Reference" "#PWR230"
+		(uuid "73960378-9ab4-57c2-808c-95d4241b657a")
+		(property "Reference" "#PWR235"
 			(at 77.47 142.24 0)
 			(hide yes)
 			(effects
@@ -4481,12 +5467,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "06b5907f-bf5f-5148-8284-fae6fd5b5939")
+			(uuid "f30f77ac-8cd4-5290-84ea-fb331befeaee")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR230")
+					(reference "#PWR235")
 					(unit 1)
 				)
 			)
@@ -4544,8 +5530,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "29136f9d-9bf7-5571-8a83-4d2876b82ee3")
-		(property "Reference" "#PWR231"
+		(uuid "cc25a97c-a7c6-5e2e-9e20-18d5c47890e8")
+		(property "Reference" "#PWR236"
 			(at 77.47 144.78 0)
 			(hide yes)
 			(effects
@@ -4581,12 +5567,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a57da6ef-3ded-55ae-afed-6a0bfdd1f6e9")
+			(uuid "f9b1cbf3-fc75-5e20-b522-f99d145c2849")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR231")
+					(reference "#PWR236")
 					(unit 1)
 				)
 			)
@@ -4644,8 +5630,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0e1e5927-511c-5733-b391-e45865554fbc")
-		(property "Reference" "#PWR232"
+		(uuid "72045193-a122-5f08-bd21-0916961615f7")
+		(property "Reference" "#PWR237"
 			(at 77.47 147.32 0)
 			(hide yes)
 			(effects
@@ -4681,12 +5667,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3f79b91b-946f-5217-929e-d139c866ac6a")
+			(uuid "2bfd1e36-d89d-504b-9311-dcede62b3715")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR232")
+					(reference "#PWR237")
 					(unit 1)
 				)
 			)
@@ -4744,8 +5730,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7b64383b-8c8d-513b-8f5f-97c33ce308c2")
-		(property "Reference" "#PWR233"
+		(uuid "b26ac54d-b3e6-524e-b33f-a3d1b124c8aa")
+		(property "Reference" "#PWR238"
 			(at 77.47 149.86 0)
 			(hide yes)
 			(effects
@@ -4781,12 +5767,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f91c13c4-b7a5-50e9-a972-6e6f76c37b6f")
+			(uuid "259fea5c-3ce7-5628-a84d-9639320a958c")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR233")
+					(reference "#PWR238")
 					(unit 1)
 				)
 			)
@@ -4815,8 +5801,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "aa8c2f6f-4360-55bb-a3a3-7cb976bd9dfa")
-		(property "Reference" "#PWR234"
+		(uuid "d1fea16e-38cd-53b8-9684-698230cd8d9d")
+		(property "Reference" "#PWR239"
 			(at 77.47 152.4 0)
 			(hide yes)
 			(effects
@@ -4852,12 +5838,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cb34b380-8bb0-53f5-a92a-c2b48c0c8c2d")
+			(uuid "d0cd726f-3133-55f4-bc2f-474565ecfec3")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR234")
+					(reference "#PWR239")
 					(unit 1)
 				)
 			)
@@ -4886,8 +5872,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "73960378-9ab4-57c2-808c-95d4241b657a")
-		(property "Reference" "#PWR235"
+		(uuid "a887a16a-ad21-59ea-b0d7-e2029681516d")
+		(property "Reference" "#PWR240"
 			(at 77.47 154.94 0)
 			(hide yes)
 			(effects
@@ -4923,12 +5909,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f30f77ac-8cd4-5290-84ea-fb331befeaee")
+			(uuid "022af901-d1a2-580a-b124-7703facaa763")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR235")
+					(reference "#PWR240")
 					(unit 1)
 				)
 			)
@@ -4986,8 +5972,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cc25a97c-a7c6-5e2e-9e20-18d5c47890e8")
-		(property "Reference" "#PWR236"
+		(uuid "12aace79-8e62-58bd-b19f-fc739547d3dc")
+		(property "Reference" "#PWR241"
 			(at 77.47 157.48 0)
 			(hide yes)
 			(effects
@@ -5023,12 +6009,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9b1cbf3-fc75-5e20-b522-f99d145c2849")
+			(uuid "ce0791b6-d448-592d-a114-03fafcf41c72")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR236")
+					(reference "#PWR241")
 					(unit 1)
 				)
 			)
@@ -5086,8 +6072,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "72045193-a122-5f08-bd21-0916961615f7")
-		(property "Reference" "#PWR237"
+		(uuid "3ad3414f-bf94-5f97-a04b-346291e2aa7e")
+		(property "Reference" "#PWR242"
 			(at 77.47 160.02 0)
 			(hide yes)
 			(effects
@@ -5123,12 +6109,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2bfd1e36-d89d-504b-9311-dcede62b3715")
+			(uuid "0f072c42-f587-57d9-b9a9-ce82fa57cf28")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR237")
+					(reference "#PWR242")
 					(unit 1)
 				)
 			)
@@ -5157,8 +6143,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b26ac54d-b3e6-524e-b33f-a3d1b124c8aa")
-		(property "Reference" "#PWR238"
+		(uuid "ce86ff48-0668-5707-b394-18e05cbac2ea")
+		(property "Reference" "#PWR243"
 			(at 77.47 162.56 0)
 			(hide yes)
 			(effects
@@ -5194,12 +6180,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "259fea5c-3ce7-5628-a84d-9639320a958c")
+			(uuid "a55c0faf-861a-5795-b232-3980f8e2f215")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR238")
+					(reference "#PWR243")
 					(unit 1)
 				)
 			)
@@ -5369,8 +6355,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d1fea16e-38cd-53b8-9684-698230cd8d9d")
-		(property "Reference" "#PWR239"
+		(uuid "ed7b8810-1b36-5bd5-a589-acf222c795cb")
+		(property "Reference" "#PWR244"
 			(at 166.37 139.7 0)
 			(hide yes)
 			(effects
@@ -5406,12 +6392,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d0cd726f-3133-55f4-bc2f-474565ecfec3")
+			(uuid "17f9bd64-f619-5b5f-ac79-784198e5c7b1")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR239")
+					(reference "#PWR244")
 					(unit 1)
 				)
 			)
@@ -5469,8 +6455,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a887a16a-ad21-59ea-b0d7-e2029681516d")
-		(property "Reference" "#PWR240"
+		(uuid "86eae739-b44a-53cc-80fb-f6a30fa19228")
+		(property "Reference" "#PWR245"
 			(at 166.37 142.24 0)
 			(hide yes)
 			(effects
@@ -5506,12 +6492,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "022af901-d1a2-580a-b124-7703facaa763")
+			(uuid "bec195d4-66bd-53b2-8315-0bbad87d0609")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR240")
+					(reference "#PWR245")
 					(unit 1)
 				)
 			)
@@ -5569,8 +6555,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "12aace79-8e62-58bd-b19f-fc739547d3dc")
-		(property "Reference" "#PWR241"
+		(uuid "b4cd978e-8a14-50d1-99a0-38b39f779839")
+		(property "Reference" "#PWR246"
 			(at 166.37 144.78 0)
 			(hide yes)
 			(effects
@@ -5606,12 +6592,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ce0791b6-d448-592d-a114-03fafcf41c72")
+			(uuid "c456d7da-c2e7-5bb2-9bf8-86e5fb84114f")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR241")
+					(reference "#PWR246")
 					(unit 1)
 				)
 			)
@@ -5669,8 +6655,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3ad3414f-bf94-5f97-a04b-346291e2aa7e")
-		(property "Reference" "#PWR242"
+		(uuid "a7e4119b-6ce0-5fa2-97f6-372c62736696")
+		(property "Reference" "#PWR247"
 			(at 166.37 147.32 0)
 			(hide yes)
 			(effects
@@ -5706,12 +6692,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0f072c42-f587-57d9-b9a9-ce82fa57cf28")
+			(uuid "99a7d061-39f9-5948-8c25-7c994c8bf692")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR242")
+					(reference "#PWR247")
 					(unit 1)
 				)
 			)
@@ -5769,8 +6755,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ce86ff48-0668-5707-b394-18e05cbac2ea")
-		(property "Reference" "#PWR243"
+		(uuid "c698fbf2-1d4c-5ec5-aaa4-086cb1f07bcd")
+		(property "Reference" "#PWR248"
 			(at 166.37 149.86 0)
 			(hide yes)
 			(effects
@@ -5806,12 +6792,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a55c0faf-861a-5795-b232-3980f8e2f215")
+			(uuid "04f7dcbc-85a6-5fc9-a0b7-b4395a72adaa")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR243")
+					(reference "#PWR248")
 					(unit 1)
 				)
 			)
@@ -5869,8 +6855,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ed7b8810-1b36-5bd5-a589-acf222c795cb")
-		(property "Reference" "#PWR244"
+		(uuid "9a6d5156-6155-5caf-a7be-e75a68e20904")
+		(property "Reference" "#PWR249"
 			(at 166.37 152.4 0)
 			(hide yes)
 			(effects
@@ -5906,12 +6892,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "17f9bd64-f619-5b5f-ac79-784198e5c7b1")
+			(uuid "0d98b668-630b-5ffe-b112-d93dce1ffb40")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR244")
+					(reference "#PWR249")
 					(unit 1)
 				)
 			)
@@ -5969,8 +6955,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "86eae739-b44a-53cc-80fb-f6a30fa19228")
-		(property "Reference" "#PWR245"
+		(uuid "44554507-cab4-5f23-b96b-688980df7116")
+		(property "Reference" "#PWR250"
 			(at 166.37 154.94 0)
 			(hide yes)
 			(effects
@@ -6006,12 +6992,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bec195d4-66bd-53b2-8315-0bbad87d0609")
+			(uuid "c52f2d26-540c-515e-adf1-54d0bc7332c5")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR245")
+					(reference "#PWR250")
 					(unit 1)
 				)
 			)
@@ -6069,8 +7055,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b4cd978e-8a14-50d1-99a0-38b39f779839")
-		(property "Reference" "#PWR246"
+		(uuid "e05dad6c-d650-56b4-b8b9-2d932dee22a7")
+		(property "Reference" "#PWR251"
 			(at 166.37 157.48 0)
 			(hide yes)
 			(effects
@@ -6106,12 +7092,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c456d7da-c2e7-5bb2-9bf8-86e5fb84114f")
+			(uuid "b2795947-bc9f-5dfd-a9e1-d1343779b9fd")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR246")
+					(reference "#PWR251")
 					(unit 1)
 				)
 			)
@@ -6169,8 +7155,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a7e4119b-6ce0-5fa2-97f6-372c62736696")
-		(property "Reference" "#PWR247"
+		(uuid "77def813-0bd5-53ec-94e7-79a15b061ee4")
+		(property "Reference" "#PWR252"
 			(at 166.37 160.02 0)
 			(hide yes)
 			(effects
@@ -6206,12 +7192,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "99a7d061-39f9-5948-8c25-7c994c8bf692")
+			(uuid "605a015e-f081-5cb6-a762-ca7352bd4ff1")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR247")
+					(reference "#PWR252")
 					(unit 1)
 				)
 			)
@@ -6269,8 +7255,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c698fbf2-1d4c-5ec5-aaa4-086cb1f07bcd")
-		(property "Reference" "#PWR248"
+		(uuid "07e0f3c4-2c5c-5798-ae16-68a75a7fe8fd")
+		(property "Reference" "#PWR253"
 			(at 166.37 162.56 0)
 			(hide yes)
 			(effects
@@ -6306,12 +7292,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "04f7dcbc-85a6-5fc9-a0b7-b4395a72adaa")
+			(uuid "8c2c68d5-8dde-5076-a001-280a9799b3f3")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR248")
+					(reference "#PWR253")
 					(unit 1)
 				)
 			)
@@ -6484,8 +7470,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9a6d5156-6155-5caf-a7be-e75a68e20904")
-		(property "Reference" "#PWR249"
+		(uuid "33021b11-2ff9-5c95-bb2c-5f34bf580670")
+		(property "Reference" "#PWR254"
 			(at 224.79 147.32 0)
 			(hide yes)
 			(effects
@@ -6521,12 +7507,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d98b668-630b-5ffe-b112-d93dce1ffb40")
+			(uuid "d77d1ef6-d1cf-5eb6-a66b-8fd6e76c433f")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR249")
+					(reference "#PWR254")
 					(unit 1)
 				)
 			)
@@ -6584,8 +7570,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "44554507-cab4-5f23-b96b-688980df7116")
-		(property "Reference" "#PWR250"
+		(uuid "fb601364-0f96-55eb-999d-1e6b3d1ea493")
+		(property "Reference" "#PWR255"
 			(at 224.79 149.86 0)
 			(hide yes)
 			(effects
@@ -6621,12 +7607,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c52f2d26-540c-515e-adf1-54d0bc7332c5")
+			(uuid "9673abb4-e412-5704-a474-4748ce6920f4")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR250")
+					(reference "#PWR255")
 					(unit 1)
 				)
 			)
@@ -6721,8 +7707,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e05dad6c-d650-56b4-b8b9-2d932dee22a7")
-		(property "Reference" "#PWR251"
+		(uuid "23cac39f-5baa-5311-8d8a-2f11d3102b73")
+		(property "Reference" "#PWR256"
 			(at 224.79 154.94 0)
 			(hide yes)
 			(effects
@@ -6758,12 +7744,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b2795947-bc9f-5dfd-a9e1-d1343779b9fd")
+			(uuid "9fea3e6d-a06f-5af4-a567-1467ccc2de59")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR251")
+					(reference "#PWR256")
 					(unit 1)
 				)
 			)
@@ -6969,8 +7955,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "77def813-0bd5-53ec-94e7-79a15b061ee4")
-		(property "Reference" "#PWR252"
+		(uuid "96c8f730-33e4-58c0-a226-1c7986162f00")
+		(property "Reference" "#PWR257"
 			(at 316.23 147.32 0)
 			(hide yes)
 			(effects
@@ -7006,12 +7992,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "605a015e-f081-5cb6-a762-ca7352bd4ff1")
+			(uuid "fdcb7680-3503-55ba-99c4-ca4308c8c5bd")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR252")
+					(reference "#PWR257")
 					(unit 1)
 				)
 			)
@@ -7069,8 +8055,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "07e0f3c4-2c5c-5798-ae16-68a75a7fe8fd")
-		(property "Reference" "#PWR253"
+		(uuid "3926e893-d854-5dfc-9e76-c3623a86d3c9")
+		(property "Reference" "#PWR258"
 			(at 316.23 149.86 0)
 			(hide yes)
 			(effects
@@ -7106,12 +8092,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8c2c68d5-8dde-5076-a001-280a9799b3f3")
+			(uuid "6ae0de02-dba7-5bdf-a318-b15e9b2f2366")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR253")
+					(reference "#PWR258")
 					(unit 1)
 				)
 			)
@@ -7206,8 +8192,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "33021b11-2ff9-5c95-bb2c-5f34bf580670")
-		(property "Reference" "#PWR254"
+		(uuid "4dd1dc93-3a79-55af-8141-afbe4a89c0af")
+		(property "Reference" "#PWR259"
 			(at 316.23 154.94 0)
 			(hide yes)
 			(effects
@@ -7243,12 +8229,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d77d1ef6-d1cf-5eb6-a66b-8fd6e76c433f")
+			(uuid "aea0484f-00bf-5ad1-bda1-92d435c45a25")
 		)
 		(instances
 			(project "usb_gpio_board"
 				(path "/50c45e80-82f1-535f-9240-d858c82d983a/e903c7a2-b50f-583a-863e-c268bcae8823"
-					(reference "#PWR254")
+					(reference "#PWR259")
 					(unit 1)
 				)
 			)
@@ -7495,7 +8481,7 @@
 			)
 		)
 	)
-	(text "J5 VIO SELECT - ONE SHUNT ONLY: row 1 (1-2) = 1.8V, row 2 (3-4) = 3.3V,\nrow 3 (5-6) = 5V, row 4 (7-8) = TGT (VTref from J2 pin 1).\nCheckerboarded (1=1V8, 4=3V3, 5=5V, 8=VTREF; 2,3,6,7 = VIO): a shunt fitted vertically\nstill selects only one source. Two shunts CAN short two rails (not prevented).\nNo shunt: R500 pulls VIO to 0V, all shifters Hi-Z (Ioff). D2 lit = VIO present.\nD3 lit = TGT_OE high (outputs and SWD enabled)."
+	(text "J5 VIO SELECT - ONE SHUNT ONLY: row 1 (1-2) = 1.8V, row 2 (3-4) = 3.3V,\nrow 3 (5-6) = 5V, row 4 (7-8) = TGT (VTref from J2 pin 1).\nCheckerboarded (1=1V8, 4=3V3, 5=5V, 8=VTREF; 2,3,6,7 = VIO): a shunt fitted vertically\nstill selects only one source. Two shunts CAN short two rails (not prevented).\nNo shunt: R500 pulls VIO to 0V, all shifters Hi-Z (Ioff). D2 lit = VIO present (U500).\nD3 lit = TGT_OE high (outputs and SWD enabled)."
 		(exclude_from_sim no)
 		(at 109.22 30.48 0)
 		(effects

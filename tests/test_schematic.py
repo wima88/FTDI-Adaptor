@@ -1,7 +1,7 @@
 """Rev 2 schematic: SWD + UART + 5 outputs + 5 inputs, one common VIO.
 
-FT2232H channel A: ADBUS0 SWCLK, 1 SWDIO out, 2 SWDIO in, 3 IN4, 4 nRESET drive, 5 SWDIO_OE,
-6 TGT_OE, 7 OUT4, ACBUS0-3 OUT0-3, ACBUS4-7 IN0-3. Channel B: UART TXD/RXD.
+FT2232H channel A: ADBUS0 SWCLK, 1 SWDIO out, 2 SWDIO in, 3 IN4, 4 OUT4, 5 SWDIO_OE,
+6 TGT_OE, 7 nRESET drive, ACBUS0-3 OUT0-3, ACBUS4-7 IN0-3. Channel B: UART TXD/RXD.
 """
 import hashlib
 import os
@@ -35,8 +35,8 @@ FT = {  # FT2232HL pin numbers by name (Interface_USB:FT2232HL)
 VCCIO = ["20", "31", "42", "56"]
 VCORE = ["12", "37", "64"]
 CHANNEL_A = {
-    "ADBUS0": "SWCLK_I", "ADBUS1": "SWDIO_DO", "ADBUS2": "SWDIO_A", "ADBUS3": "IN4_I",
-    "ADBUS4": "NRST_DRV", "ADBUS5": "SWDIO_OE", "ADBUS6": "TGT_OE", "ADBUS7": "OUT4_I",
+    "ADBUS0": "SWCLK_I", "ADBUS1": "SWDIO_DO", "ADBUS2": "SWDIO_DI", "ADBUS3": "IN4_I",
+    "ADBUS4": "OUT4_I", "ADBUS5": "SWDIO_OE", "ADBUS6": "TGT_OE", "ADBUS7": "NRST_DRV",
     "ACBUS0": "OUT0_I", "ACBUS1": "OUT1_I", "ACBUS2": "OUT2_I", "ACBUS3": "OUT3_I",
     "ACBUS4": "IN0_I", "ACBUS5": "IN1_I", "ACBUS6": "IN2_I", "ACBUS7": "IN3_I",
 }
@@ -151,7 +151,15 @@ class ChannelMapTest(Rev2Test):
 
     def test_tgt_oe_pulled_low(self):
         self.assertTrue(between("R1", "TGT_OE", "GND"))
-        self.assertEqual(self.values["R1"], "10k")
+        self.assertEqual(self.values["R1"], "2.2k")
+
+    def test_uart_mode_outputs_are_harmless(self):
+        # Until a program takes channel A it is a UART: ADBUS0 TXD, ADBUS2 RTS#, ADBUS4 DTR# are
+        # push-pull outputs idling HIGH. None may reach the target or fight another driver.
+        self.assertEqual(refs_on("SWCLK_I"), {"U1", "U300"})         # gated by TGT_OE
+        self.assertEqual(refs_on("SWDIO_DI"), {"U1", "R307"})        # 1k, not straight onto U311.A
+        self.assertEqual(refs_on("OUT4_I"), {"U1", "U104"})          # gated by TGT_OE
+        self.assertEqual(net_of("U1", FT["ADBUS7"]), "NRST_DRV")     # RI#: an input in UART mode
 
 
 class OutputTest(Rev2Test):
@@ -173,11 +181,13 @@ class InputTest(Rev2Test):
         for n in range(5):
             self.assertTrue(between(f"R{110 + n}", f"IN{n}", f"IN{n}_B"), n)
             self.assertEqual(self.values[f"R{110 + n}"], "220")
-            self.shifter(f"U{210 + n}", f"IN{n}_I", f"IN{n}_B", "GND")         # DIR low: B -> A
+            self.shifter(f"U{210 + n}", f"IN{n}_A", f"IN{n}_B", "GND")         # DIR low: B -> A
+            self.assertTrue(between(f"R{120 + n}", f"IN{n}_I", f"IN{n}_A"), n)  # FTDI-side 1k
+            self.assertEqual(self.values[f"R{120 + n}"], "1k")
             self.assertTrue(between(f"R{210 + n}", f"IN{n}", "GND"), n)        # open input reads 0
             self.assertEqual(self.values[f"R{210 + n}"], "100k")
             led = net_of(f"D{110 + n}", "2")
-            self.assertTrue(between(f"R{410 + n}", f"IN{n}_I", led), n)
+            self.assertTrue(between(f"R{410 + n}", f"IN{n}_A", led), n)
             self.assertEqual(net_of(f"D{110 + n}", "1"), "GND")
 
 
@@ -191,6 +201,9 @@ class DebugTest(Rev2Test):
         # FTDI resistor trick on the 3.3 V side, one shifter whose direction OpenOCD sets (SWDIO_OE)
         self.assertTrue(between("R304", "SWDIO_DO", "SWDIO_A"))
         self.assertEqual(self.values["R304"], "1k")
+        self.assertTrue(between("R307", "SWDIO_DI", "SWDIO_A"))   # read path, 1k
+        self.assertTrue(between("R308", "SWDIO", "VIO"))          # pull-up
+        self.assertEqual(self.values["R308"], "100k")
         self.and_gate("U301", "SWDIO_OE", "TGT_OE", "SWDIO_DIR")   # disabled -> DIR low -> input
         self.shifter("U311", "SWDIO_A", "SWDIO_B", "SWDIO_DIR")
         self.assertTrue(between("R301", "SWDIO_B", "SWDIO"))
@@ -225,7 +238,9 @@ class VioTest(Rev2Test):
     def test_vio_bleed_and_led(self):
         self.assertTrue(between("R500", "VIO", "GND"))
         self.assertEqual(self.values["R500"], "10k")
-        self.assertTrue(between("R501", "VIO", net_of("D2", "2")))
+        # U500: VCCA = A = DIR = VIO (A -> B), VCCB = +3V3 drives D2 at 3.3 V
+        self.assertEqual([net_of("U500", p) for p in "123456"], ["VIO", "GND", "VIO", "VIO_OK", "VIO", "+3V3"])
+        self.assertTrue(between("R501", "VIO_OK", net_of("D2", "2")))
         self.assertEqual(net_of("D2", "1"), "GND")
 
 

@@ -2874,6 +2874,132 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 15.24 139.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9232cddd-747c-5437-88ad-0e1e70a30047")
+		(property "Reference" "R307"
+			(at 17.78 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 17.78 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 13.462 139.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 15.24 139.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "75b79ce7-2b25-5733-8df2-ecec0609b872")
+		)
+		(pin "2"
+			(uuid "0649c52d-e636-559d-809f-1d79d14d9a76")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/039acaa6-080c-53dc-a211-858fa4ff7279"
+					(reference "R307")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 15.24 135.89)
+			(xy 15.24 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "038e797e-1c44-5cda-9ffb-bba1745b9f7e")
+	)
+	(global_label "SWDIO_DI"
+		(shape bidirectional)
+		(at 15.24 133.35 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "293de6b6-5682-5e93-94cb-13b32751b376")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 15.24 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 15.24 143.51)
+			(xy 15.24 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02cf42c7-0b63-5328-a893-be9c3dae32a7")
+	)
+	(global_label "SWDIO_A"
+		(shape bidirectional)
+		(at 15.24 146.05 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bad9afc1-a58f-5bfd-811e-4300242fe87e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 15.24 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 35.56 93.98 0)
 		(unit 1)
@@ -4174,6 +4300,132 @@
 		(uuid "eec3147c-f65f-5671-bb8f-8a531ad2e88b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 236.22 100.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 254 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b8fb4429-2fe5-5185-b051-49522cbaf76b")
+		(property "Reference" "R308"
+			(at 256.54 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 256.54 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 252.222 93.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 93.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "11e3d325-33a4-50d5-b716-66e5a1a7277c")
+		)
+		(pin "2"
+			(uuid "1617ed3c-0361-5ef9-ae7a-f06de3f73bce")
+		)
+		(instances
+			(project "usb_gpio_board"
+				(path "/50c45e80-82f1-535f-9240-d858c82d983a/039acaa6-080c-53dc-a211-858fa4ff7279"
+					(reference "R308")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254 90.17)
+			(xy 254 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f30a2057-de1e-5233-8eda-715555b68141")
+	)
+	(global_label "SWDIO"
+		(shape bidirectional)
+		(at 254 87.63 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1350030e-b88e-5cc0-bea6-2d5e1c52e075")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 254 87.63 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254 97.79)
+			(xy 254 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "275c0c56-57e4-53f7-9d76-b0572aaa6dab")
+	)
+	(global_label "VIO"
+		(shape bidirectional)
+		(at 254 100.33 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a7a997b5-dd1f-5300-a9c8-9f4c5c68caba")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 254 100.33 0)
 			(hide yes)
 			(effects
 				(font
@@ -6363,7 +6615,7 @@
 			)
 		)
 	)
-	(text "SWD (OpenOCD ftdi driver, channel 0):\n  ftdi layout_init 0x0000 0x0ff3   ; all low; ADBUS0,1,4-7 + ACBUS0-3 outputs\n  ftdi layout_signal SWD_EN -data 0\n  ftdi layout_signal SWDIO_OE -data 0x0020   ; ADBUS5\n  ftdi layout_signal nSRST -ndata 0x0010     ; ADBUS4 high = reset asserted\n  ftdi layout_signal TGT_OE -data 0x0040     ; drive high after init\nSWDIO: ADBUS1 drives the 3.3 V node through R304 1k, ADBUS2 reads it.\n  SWDIO_OE high -> U311 A->B (board drives); low -> B->A (U311 drives the node, reads target).\n  SWDIO_DIR = SWDIO_OE AND TGT_OE, so SWDIO is an input whenever TGT_OE is low.\nnRESET: Q1 open drain, never drives high (target keeps its own pull-up). R306 keeps it off\n  at power-up although the FTDI pin has an internal pull-up.\nUART TX is NOT gated by TGT_OE: it idles high and drives the target RX whenever VIO is present."
+	(text "SWD (OpenOCD ftdi driver, channel 0):\n  ftdi layout_init 0x0000 0x0ff3   ; all low; ADBUS0,1,4-7 + ACBUS0-3 outputs\n  ftdi layout_signal SWD_EN -data 0\n  ftdi layout_signal SWDIO_OE -data 0x0020   ; ADBUS5\n  ftdi layout_signal nSRST -ndata 0x0080     ; ADBUS7 high = reset asserted\n  reset_config srst_only srst_push_pull     ; FTDI pin drives the Q1 gate\n  ftdi layout_signal TGT_OE -data 0x0040     ; drive high after init\nSWDIO: ADBUS1 drives the 3.3 V node through R304 1k, ADBUS2 reads it through R307 1k.\n  SWDIO_OE high -> U311 A->B (board drives); low -> B->A (U311 drives the node, reads target).\n  SWDIO_DIR = SWDIO_OE AND TGT_OE, so SWDIO is an input whenever TGT_OE is low.\nnRESET: Q1 open drain, never drives high (target keeps its own pull-up). Driven from ADBUS7\n  (RI#, an input in UART mode) so DTR# can never hold the target in reset; R306 keeps it off.\nUART TX is NOT gated by TGT_OE: it idles high and drives the target RX whenever VIO is present."
 		(exclude_from_sim no)
 		(at 30.48 236.22 0)
 		(effects

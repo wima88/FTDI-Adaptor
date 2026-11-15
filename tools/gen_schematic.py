@@ -123,8 +123,8 @@ def power_usb(refs):
 
 # ---------------------------------------------------------------- FTDI
 CHANNEL_A = {
-    "ADBUS0": "SWCLK_I", "ADBUS1": "SWDIO_DO", "ADBUS2": "SWDIO_A", "ADBUS3": "IN4_I",
-    "ADBUS4": "NRST_DRV", "ADBUS5": "SWDIO_OE", "ADBUS6": "TGT_OE", "ADBUS7": "OUT4_I",
+    "ADBUS0": "SWCLK_I", "ADBUS1": "SWDIO_DO", "ADBUS2": "SWDIO_DI", "ADBUS3": "IN4_I",
+    "ADBUS4": "OUT4_I", "ADBUS5": "SWDIO_OE", "ADBUS6": "TGT_OE", "ADBUS7": "NRST_DRV",
     "ACBUS0": "OUT0_I", "ACBUS1": "OUT1_I", "ACBUS2": "OUT2_I", "ACBUS3": "OUT3_I",
     "ACBUS4": "IN0_I", "ACBUS5": "IN1_I", "ACBUS6": "IN2_I", "ACBUS7": "IN3_I",
 }
@@ -169,17 +169,19 @@ def ftdi(refs):
     res(s, refs("R"), "2.2k", (370, 60), "EE_DO", "EE_DATA")
     res(s, refs("R"), "10k", (382, 60), "+3V3", "EE_DATA")
     cap(s, refs("C"), "100nF", (394, 60), "+3V3")
-    # TGT_OE pull-down: FTDI pins are inputs with ~75k pull-ups until configured
-    res(s, "R1", "10k", (330, 140), "TGT_OE", "GND")
+    # TGT_OE pull-down: FTDI pins are inputs with ~75k pull-ups until configured. 2.2k (not 10k)
+    # keeps it well under VIL even against the strongest internal pull-up.
+    res(s, "R1", "2.2k", (330, 140), "TGT_OE", "GND")
     s.note("CHANNEL A (MPSSE)            CHANNEL B (UART, ttyUSB)\n"
            "ADBUS0 SWCLK                 BDBUS0 TXD -> UART_TX\n"
            "ADBUS1 SWDIO out (via 1k)    BDBUS1 RXD <- UART_RX\n"
-           "ADBUS2 SWDIO in\n"
+           "ADBUS2 SWDIO in (via 1k R307: RTS# output in UART mode)\n"
            "ADBUS3 IN4      (input only: JTAG TMS, unused in SWD)\n"
-           "ADBUS4 nRESET   (high = pull target reset low, Q1)\n"
+           "ADBUS4 OUT4     (DTR# idles HIGH in UART mode - harmless, gated by TGT_OE)\n"
            "ADBUS5 SWDIO_OE (high = board drives SWDIO)\n"
            "ADBUS6 TGT_OE   (high = outputs/SWD enabled; R1 holds it low)\n"
-           "ADBUS7 OUT4     ACBUS0-3 OUT0-3     ACBUS4-7 IN0-3", at(300, 160))
+           "ADBUS7 nRESET   (high = pull target reset low, Q1; RI# = input in UART mode)\n"
+           "ACBUS0-3 OUT0-3     ACBUS4-7 IN0-3 (via 1k R120-R124)", at(300, 160))
     s.note("EEPROM MUST be 93LC56B (16-bit organisation) - 93LC56A will not work with FTDI.\n"
            "Blank EEPROM is fine: both channels default to UART, VID:PID 0403:6010.\n"
            "Support circuit follows FTDI FT2232H Mini Module (DS FT_000114, fig. 5.1).", at(240, 245))
@@ -198,9 +200,13 @@ def debug():
     # SWDIO: ADBUS1 -1k-> node <- ADBUS2 reads it; one shifter whose direction OpenOCD sets
     y = ys[1]
     res(s, "R304", "1k", (x0 - 45, y + 25), "SWDIO_DO", "SWDIO_A")
+    # ADBUS2 is RTS# (push-pull output) while channel A is still in UART mode: 1k stops it
+    # fighting U311.A. It is only ever read (MPSSE TDO), so the resistor costs nothing.
+    res(s, "R307", "1k", (x0 - 45, y + 45), "SWDIO_DI", "SWDIO_A")
     and_gate(s, "U301", "C321", (x0 + 30, y), "SWDIO_OE", "TGT_OE", "SWDIO_DIR")
     shifter(s, "U311", "C331", "C341", (x0 + 110, y), "SWDIO_A", "SWDIO_B", "SWDIO_DIR")
     res(s, "R301", "220", (x0 + 175, y), "SWDIO_B", "SWDIO")
+    res(s, "R308", "100k", (x0 + 195, y), "SWDIO", "VIO")  # SWDIO idles high, U311.B never floats
     # UART TX: always enabled (idle high), so a plain serial terminal works without TGT_OE
     y = ys[2]
     shifter(s, "U312", "C332", "C342", (x0 + 110, y), "UART_TXD", "TX_B", "+3V3")
@@ -218,13 +224,14 @@ def debug():
            "  ftdi layout_init 0x0000 0x0ff3   ; all low; ADBUS0,1,4-7 + ACBUS0-3 outputs\n"
            "  ftdi layout_signal SWD_EN -data 0\n"
            "  ftdi layout_signal SWDIO_OE -data 0x0020   ; ADBUS5\n"
-           "  ftdi layout_signal nSRST -ndata 0x0010     ; ADBUS4 high = reset asserted\n"
+           "  ftdi layout_signal nSRST -ndata 0x0080     ; ADBUS7 high = reset asserted\n"
+           "  reset_config srst_only srst_push_pull     ; FTDI pin drives the Q1 gate\n"
            "  ftdi layout_signal TGT_OE -data 0x0040     ; drive high after init\n"
-           "SWDIO: ADBUS1 drives the 3.3 V node through R304 1k, ADBUS2 reads it.\n"
+           "SWDIO: ADBUS1 drives the 3.3 V node through R304 1k, ADBUS2 reads it through R307 1k.\n"
            "  SWDIO_OE high -> U311 A->B (board drives); low -> B->A (U311 drives the node, reads target).\n"
            "  SWDIO_DIR = SWDIO_OE AND TGT_OE, so SWDIO is an input whenever TGT_OE is low.\n"
-           "nRESET: Q1 open drain, never drives high (target keeps its own pull-up). R306 keeps it off\n"
-           "  at power-up although the FTDI pin has an internal pull-up.\n"
+           "nRESET: Q1 open drain, never drives high (target keeps its own pull-up). Driven from ADBUS7\n"
+           "  (RI#, an input in UART mode) so DTR# can never hold the target in reset; R306 keeps it off.\n"
            "UART TX is NOT gated by TGT_OE: it idles high and drives the target RX whenever VIO is present.",
            at(30, 235), size=1.27)
     return s
@@ -253,9 +260,11 @@ def inputs():
         x0, y = 60, 35 + n * 42
         res(s, f"R{110 + n}", "220", (x0 + 175, y), f"IN{n}", f"IN{n}_B")
         res(s, f"R{210 + n}", "100k", (x0 + 195, y), f"IN{n}", "GND")
-        shifter(s, f"U{210 + n}", f"C{110 + n}", f"C{210 + n}", (x0 + 110, y), f"IN{n}_I", f"IN{n}_B", "GND")
-        led(s, f"R{410 + n}", f"D{110 + n}", (x0 + 20, y + 15), f"IN{n}_I", f"IN{n}")
-    s.note("PER INPUT: J3 -> 220R -> SN74LVC1T45 (DIR low = B->A, B = VIO) -> FTDI INn_I.\n"
+        shifter(s, f"U{210 + n}", f"C{110 + n}", f"C{210 + n}", (x0 + 110, y), f"IN{n}_A", f"IN{n}_B", "GND")
+        # 1k between shifter and FTDI: no contention if the FTDI pin is ever left as an output
+        res(s, f"R{120 + n}", "1k", (x0 + 45, y), f"IN{n}_I", f"IN{n}_A")
+        led(s, f"R{410 + n}", f"D{110 + n}", (x0 + 20, y + 15), f"IN{n}_A", f"IN{n}")
+    s.note("PER INPUT: J3 -> 220R -> SN74LVC1T45 (DIR low = B->A, B = VIO) -> 1k -> FTDI INn_I.\n"
            "Threshold follows VIO. 100k pull-down: an unconnected input reads 0.\n"
            "Inputs are never driven by the board, so they are safe at power-up.\n"
            "LED shows the level the FTDI reads.", at(30, 250), size=1.27)
@@ -275,7 +284,13 @@ def vio_connectors():
     res(s, "R500", "10k", (110, 60), "VIO", "GND")
     cap(s, "C500", "4.7uF", (125, 60), "VIO")
     cap(s, "C501", "100nF", (137, 60), "VIO")
-    led(s, "R501", "D2", (155, 60), "VIO", "VIO")
+    # VIO indicator: U500 (spare 1T45, A side on VIO, B side on +3V3) re-drives VIO at 3.3 V, so D2
+    # lights at any VIO 1.65-5.5 V (the green LED will not light from 1.8 V). No VIO -> Hi-Z, dark.
+    cap(s, "C502", "100nF", (125, 100), "VIO")
+    s.place(SHIFT, "U500", "SN74LVC1T45DBV", FP_SOT23_6, at(160, 100), 0,
+            {"VCCA": "VIO", "GND": "GND", "A": "VIO", "B": "VIO_OK", "DIR": "VIO", "VCCB": "+3V3"})
+    cap(s, "C503", "100nF", (190, 100), "+3V3")
+    led(s, "R501", "D2", (155, 60), "VIO_OK", "VIO")
     led(s, "R502", "D3", (195, 60), "TGT_OE", "EN")
     jlink = {"1": "VTREF", "5": "UART_TX", "7": "SWDIO", "9": "SWCLK", "15": "NRESET", "17": "UART_RX",
              **{str(p): "GND" for p in range(4, 21, 2)}}
@@ -300,7 +315,7 @@ def vio_connectors():
            "row 3 (5-6) = 5V, row 4 (7-8) = TGT (VTref from J2 pin 1).\n"
            "Checkerboarded (1=1V8, 4=3V3, 5=5V, 8=VTREF; 2,3,6,7 = VIO): a shunt fitted vertically\n"
            "still selects only one source. Two shunts CAN short two rails (not prevented).\n"
-           "No shunt: R500 pulls VIO to 0V, all shifters Hi-Z (Ioff). D2 lit = VIO present.\n"
+           "No shunt: R500 pulls VIO to 0V, all shifters Hi-Z (Ioff). D2 lit = VIO present (U500).\n"
            "D3 lit = TGT_OE high (outputs and SWD enabled).", at(110, 30), size=1.27)
     s.note("J2 = J-Link 20-pin (keyed IDC box header). 1 VTref, 5 UART_TX (J-Link VCOM TX position),\n"
            "7 SWDIO, 9 SWCLK, 15 nRESET, 17 UART_RX (J-Link VCOM RX position), even pins GND.\n"

@@ -9,7 +9,7 @@ Middle: one column ("cell") per signal - row A debug, row B outputs, row C input
 Bottom-left: VIO selector. Right edge: J2 J-Link 20-pin, J3 IO header.
 Bottom edge: J6 / J7 Cortex 10-pin (1.27 / 2.54 mm), pin 1 bottom-left.
 """
-BOARD_W, BOARD_H = 100.0, 94.0   # <= 100 x 100: JLCPCB base price
+BOARD_W, BOARD_H = 90.4, 94.0   # <= 100 x 100: JLCPCB base price (width as hand-trimmed)
 
 # ref -> (x, y, rot[, "B"])
 PLACEMENT = {
@@ -78,6 +78,12 @@ for _n in range(5):
             PLACEMENT[f"{_kind}{_base + _n}"] = (round(cell_x(_n), 3), round(ROW_Y0[_row] + _dy, 3), 0)
         _bottom = (25.6 if _name == "OUT" else 18.8)
         CELL_LABELS.append((f"{_name}{_n}", cell_x(_n), ROW_Y0[_row] + _bottom))
+
+# The board has since been hand-arranged in KiCad: its real positions (tools/hand_placed.py,
+# exported from the board) override everything above, so a regenerated board matches it.
+from hand_placed import HAND_PLACED  # noqa: E402
+
+PLACEMENT.update(HAND_PLACED)
 
 # Anything not placed above is packed per schematic sheet into these regions (x0, y0, x1, y1).
 PACK_REGIONS = {}
