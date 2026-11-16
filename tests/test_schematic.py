@@ -212,7 +212,7 @@ class DebugTest(Rev2Test):
         self.assertEqual(self.values["Q1"], "2N7002")
         self.assertEqual([net_of("Q1", p) for p in "123"], ["NRST_DRV", "GND", "NRESET"])
         self.assertTrue(between("R306", "NRST_DRV", "GND"))         # off at power-up
-        self.assertEqual(refs_on("NRESET"), {"Q1", "J2", "J6", "J7"})           # never driven high
+        self.assertEqual(refs_on("NRESET"), {"Q1", "J2", "J6"})           # never driven high
 
     def test_uart(self):
         self.shifter("U312", "UART_TXD", "TX_B", "+3V3")
@@ -256,10 +256,10 @@ class ConnectorTest(Rev2Test):
             self.assertTrue(unconnected("J2", p), p)
 
     def test_cortex_10pin(self):
-        # J6 1.27 mm and J7 2.54 mm: Cortex 10-pin with UART on 7/8 (universal J-Link adapter)
+        # J6 1.27 mm: Cortex 10-pin with UART on 7/8 (universal J-Link adapter)
         want = {"1": "VTREF", "2": "SWDIO", "3": "GND", "4": "SWCLK", "5": "GND", "7": "UART_RX",
                 "8": "UART_TX", "9": "GND", "10": "NRESET"}
-        for ref, fp in (("J6", "P1.27mm"), ("J7", "P2.54mm")):
+        for ref, fp in (("J6", "P1.27mm"),):
             for p, n in want.items():
                 self.assertEqual(net_of(ref, p), n, (ref, p))
             self.assertTrue(unconnected(ref, "6"), ref)
@@ -276,7 +276,7 @@ class ConnectorTest(Rev2Test):
             if name in SUPPLY_NETS:
                 continue
             refs = {r for r, _ in nodes}
-            self.assertFalse("U1" in refs and refs & {"J2", "J3", "J6", "J7"}, name)
+            self.assertFalse("U1" in refs and refs & {"J2", "J3", "J6"}, name)
 
     def test_every_target_signal_has_a_series_resistor(self):
         for n in ["SWCLK", "SWDIO", "UART_TX", "UART_RX"] + [f"OUT{k}" for k in range(5)] + [f"IN{k}" for k in range(5)]:

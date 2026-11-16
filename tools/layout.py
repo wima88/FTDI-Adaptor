@@ -7,7 +7,7 @@ part on the bottom side.
 Left: the USB / FTDI / power core, copied from the hand-placed rev 1 board (same refs).
 Middle: one column ("cell") per signal - row A debug, row B outputs, row C inputs.
 Bottom-left: VIO selector. Right edge: J2 J-Link 20-pin, J3 IO header.
-Bottom edge: J6 / J7 Cortex 10-pin (1.27 / 2.54 mm), pin 1 bottom-left.
+Bottom edge: J6 Cortex 10-pin 1.27 mm, pin 1 bottom-left.
 """
 BOARD_W, BOARD_H = 90.4, 94.0   # <= 100 x 100: JLCPCB base price (width as hand-trimmed)
 
@@ -34,7 +34,6 @@ PLACEMENT = {
     "J3": (88.0, 45.0, 0),   # IO 2x10
     "J5": (12.0, 58.0, 0),   # VIO selector 2x4
     "J6": (55.46, 85.635, 90),  # Cortex 10-pin 1.27 mm THT pin header (origin = pin 1)
-    "J7": (72.0, 86.0, 90),  # Cortex 10-pin 2.54 mm keyed IDC box header (origin = pin 1)
     # --- VIO block --------------------------------------------------------------------------------
     "R500": (20.5, 57.5, 0), "C500": (20.5, 59.8, 0), "C501": (20.5, 62.1, 0),
     "R501": (26.0, 57.5, 0), "D2": (26.0, 59.8, 0),
@@ -98,6 +97,5 @@ LEGEND = [
     ("11-19 IN0-4  even GND", 77.0, 73.6, 0.9),
     ("USB DEBUG/IO rev2  SWD UART 5in/5out", 50.0, 76.3, 1.0),
     ("J6 Cortex 1.27", 58.0, 91.6, 0.9),
-    ("J7 Cortex 2.54  7 RX 8 TX", 77.0, 91.6, 0.9),
 ]
 VIO_ROWS = [("1V8", 0.0), ("3V3", 2.54), ("5V", 5.08), ("TGT", 7.62)]  # silkscreen left of J5 rows

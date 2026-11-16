@@ -153,7 +153,7 @@ class PcbTest(unittest.TestCase):
     def test_connectors_inside_outline(self):
         # the board is hand-arranged now; connectors just have to sit fully on it
         fps = self.footprints()
-        for ref in ("J2", "J3", "J5", "J6", "J7"):
+        for ref in ("J2", "J3", "J5", "J6"):
             at = sexpr.find(fps[ref], "at")
             self.assertTrue(0 < float(at[1]) < 90.4 and 0 < float(at[2]) < 94.0, ref)
 
