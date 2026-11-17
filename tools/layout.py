@@ -5,9 +5,10 @@ Rotation in degrees (KiCad: positive = counter-clockwise). A 4th tuple item "B" 
 part on the bottom side.
 
 Left: the USB / FTDI / power core, copied from the hand-placed rev 1 board (same refs).
-Middle: one column ("cell") per signal - row A debug, row B outputs, row C inputs.
-Bottom-left: VIO selector. Right edge: J2 J-Link 20-pin, J3 IO header.
-Bottom edge: J6 Cortex 10-pin 1.27 mm, pin 1 bottom-left.
+Bottom-left: VIO selector.
+The cell grid below is the original generator layout. The real board (tools/hand_placed.py, which
+overrides it) runs one row per signal from the FTDI to the connectors: SWD/UART rows on top, then
+OUT0-4 and IN0-4. Right edge: J2 J-Link 20-pin, J3 IO header. Top edge: J6 Cortex 10-pin 1.27 mm.
 """
 BOARD_W, BOARD_H = 90.4, 94.0   # <= 100 x 100: JLCPCB base price (width as hand-trimmed)
 
@@ -80,9 +81,10 @@ for _n in range(5):
 
 # The board has since been hand-arranged in KiCad: its real positions (tools/hand_placed.py,
 # exported from the board) override everything above, so a regenerated board matches it.
-from hand_placed import HAND_PLACED  # noqa: E402
+from hand_placed import HAND_CELL_LABELS, HAND_PLACED  # noqa: E402
 
 PLACEMENT.update(HAND_PLACED)
+CELL_LABELS = list(HAND_CELL_LABELS)
 
 # Anything not placed above is packed per schematic sheet into these regions (x0, y0, x1, y1).
 PACK_REGIONS = {}
