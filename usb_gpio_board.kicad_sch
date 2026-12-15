@@ -35,7 +35,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "power_usb.kicad_sch"
+		(property "Sheetfile" "sheets/power_usb.kicad_sch"
 			(at 30 70.6 0)
 			(hide yes)
 			(effects
@@ -78,7 +78,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "ftdi.kicad_sch"
+		(property "Sheetfile" "sheets/ftdi.kicad_sch"
 			(at 120 70.6 0)
 			(hide yes)
 			(effects
@@ -121,7 +121,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "debug.kicad_sch"
+		(property "Sheetfile" "sheets/debug.kicad_sch"
 			(at 210 70.6 0)
 			(hide yes)
 			(effects
@@ -164,7 +164,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "outputs.kicad_sch"
+		(property "Sheetfile" "sheets/outputs.kicad_sch"
 			(at 300 70.6 0)
 			(hide yes)
 			(effects
@@ -207,7 +207,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "inputs.kicad_sch"
+		(property "Sheetfile" "sheets/inputs.kicad_sch"
 			(at 30 120.6 0)
 			(hide yes)
 			(effects
@@ -250,7 +250,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "vio_connectors.kicad_sch"
+		(property "Sheetfile" "sheets/vio_connectors.kicad_sch"
 			(at 120 120.6 0)
 			(hide yes)
 			(effects
@@ -293,7 +293,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "notes.kicad_sch"
+		(property "Sheetfile" "sheets/notes.kicad_sch"
 			(at 210 120.6 0)
 			(hide yes)
 			(effects
