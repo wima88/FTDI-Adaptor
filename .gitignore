@@ -1,2 +1,14 @@
 # enclosure (SolidWorks) kept out of git for now
 enclosure/
+
+# KiCad local/generated files
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+.history/
+build/
+
+# Python
+__pycache__/
+.venv/
