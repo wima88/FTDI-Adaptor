@@ -1,7 +1,7 @@
 # FTDI-driver: OpenOCD support for the USB debug/IO board rev2 (FT2232H)
 
 > Assisted by: **Claude Code** (Anthropic agent, model Claude Opus 5.5). It wrote the OpenOCD configs,
-> the MCXN947/PY32 Tcl flash loaders, `boardio.py` and `flm2tcl.py`, and verified them on the hand-built
+> the MCXN947/PY32 Tcl flash loaders, `boardio.py`, `flm2tcl.py` and the `examples/` scripts, and verified them on the hand-built
 > rev2 board, December 2026.
 
 Stock OpenOCD 0.12 (Ubuntu package): no patched OpenOCD, and no flash driver needed. Channel A of
@@ -18,7 +18,8 @@ Linux PC, see [`../README.md`](../README.md#linux-setup-guide).
 | `session.sh` | SWD + IO + UART at once: `./session.sh py32\|mcxn947` (gdb :3333, telnet :4444, Tcl :6666) |
 | `tools/boardio.py` | IO: `status`, `set OUT0=1`, `watch`, `selftest`; `-p 2` = IO without OpenOCD (needs pyftdi) |
 | `tools/flm2tcl.py` | Turn a Puya `.FLM` (from the DFP pack) into `algo/<name>.bin/.tcl` (needs pyOCD) |
-| `requirements.txt` | Python packages for the two tools above (`pyftdi`, `pyocd`) |
+| `examples/` | Example test scripts: MCXN flash, UART loopback, 1 Hz blinky, IO loopback (see [Examples](#examples)) |
+| `requirements.txt` | Python packages: `pyftdi` (IO without OpenOCD), `pyserial` (UART example), `pyocd` (flm2tcl only) |
 
 ## Use
 
@@ -45,6 +46,106 @@ echo 'py32_flash /full/path/app.bin' | nc -q1 localhost 4444    # flash inside t
 Profile 1 (above) needs only the Python standard library. With no target connected, use profile 2,
 which opens channel A itself with pyftdi: `.venv/bin/python tools/boardio.py -p 2 status` (IO + UART
 only).
+
+## Examples
+
+Four small Python scripts in `examples/` show each function of the board. Each one prints what
+it's doing and exits with **0 = PASS, 1 = FAIL**, so it can go straight into a test script or CI job.
+
+| Script | Tests | Connect first |
+|---|---|---|
+| `flash_mcxn.py` | SWD: flash an FRDM-MCXN947, verify by read-back, reset | FRDM on J2 or J6, powered; J5 on **TGT** |
+| `uart_loopback.py` | UART: random data TX -> RX at one or more baud rates | Jumper J2 pin **5 -> 17** (or J6 pin 8 -> 7); J5 on **3V3** |
+| `blinky.py` | Output: toggle OUT0 at 1 Hz | Nothing (watch LED D100); J5 on **3V3** to see it on J3 pin 1 |
+| `io_loopback.py` | Outputs -> inputs: each output must reach only its own input | Jumpers J3 pin **1 -> 11** (OUT0->IN0) and **3 -> 13** (OUT1->IN1); J5 on **3V3** |
+
+J3 pins: OUT0-4 = 1, 3, 5, 7, 9; IN0-4 = 11, 13, 15, 17, 19; even pins are GND.
+
+### One-time setup (Linux terminal)
+
+Do the [Linux setup guide](../README.md#linux-setup-guide) first (OpenOCD, the `plugdev`/`dialout`
+groups, then log out and back in). Then, in this folder:
+
+```sh
+cd ~/FTDI-Adaptor/FTDI-driver              # wherever you cloned the repo
+python3 -m venv .venv                      # private Python environment for the packages
+.venv/bin/pip install -r requirements.txt  # pyftdi, pyserial, pyocd
+chmod +x examples/*.py                     # make the scripts runnable (once)
+```
+
+### Running them
+
+Activate the environment once per terminal; the prompt then starts with `(.venv)`:
+
+```sh
+cd ~/FTDI-Adaptor/FTDI-driver
+source .venv/bin/activate
+```
+
+Then run any example. Each one has `-h` for its options:
+
+```sh
+# 1. SWD: flash the MCXN947 (or just check the connection with --probe)
+examples/flash_mcxn.py --probe
+examples/flash_mcxn.py ~/zephyrproject/build/zephyr/zephyr.bin
+examples/flash_mcxn.py zephyr.elf --addr 0x10000000
+
+# 2. UART loopback at several baud rates
+examples/uart_loopback.py
+examples/uart_loopback.py --baud 9600 115200 1000000 3000000 --bytes 65536
+
+# 3. Blinky: OUT0 at 1 Hz until Ctrl-C (or a fixed number of blinks)
+examples/blinky.py
+examples/blinky.py --out OUT1 --hz 2 --count 10
+
+# 4. IO loopback with the default jumpers (OUT0->IN0, OUT1->IN1), or your own pairs
+examples/io_loopback.py
+examples/io_loopback.py OUT0=IN1 OUT1=IN0 --cycles 100
+
+echo $?                                    # exit code of the last run: 0 = PASS, 1 = FAIL
+deactivate                                 # leave the environment when done
+```
+
+Without activating, call the environment's Python directly instead:
+`.venv/bin/python examples/io_loopback.py`.
+
+Expected output from a passing IO loopback:
+
+```
+all outputs low: IN0=0 IN1=0 IN2=1 IN3=1 IN4=1
+OUT0 -> IN0: 20/20 edges OK  PASS
+OUT1 -> IN1: 20/20 edges OK  PASS
+RESULT: PASS
+```
+
+Inputs without a fitted input stage read 1 (FTDI pull-ups); the script only checks the inputs
+that have a jumper on them.
+
+### Profiles: with or without OpenOCD
+
+`blinky.py` and `io_loopback.py` default to **profile 2**: they open FTDI channel A themselves,
+so **OpenOCD must not be running**. To run them alongside SWD, start the OpenOCD session first and
+add `-p 1`:
+
+```sh
+./session.sh mcxn947 &                     # SWD + IO session (needs a target answering SWD)
+examples/io_loopback.py -p 1
+kill %1                                    # stop OpenOCD when done
+```
+
+`uart_loopback.py` uses channel B, so it works either way. `flash_mcxn.py` starts its own
+OpenOCD, so stop any running `session.sh` first.
+
+### If an example fails
+
+| Message | Check |
+|---|---|
+| `received 0` (UART) | TX -> RX jumper fitted? J5 shunt fitted and D2 lit? |
+| `expected IN0=1 ..., got IN0=0` (IO) | Jumper fitted on the right J3 pins? D2 lit? Jumpers crossed? Try `OUT0=IN1 OUT1=IN0` |
+| `target not answering SWD` (flash) | Target powered, J5 on TGT, SWD wiring and GND |
+| `No backend available` / `ModuleNotFoundError: pyftdi` | Environment not active: `source .venv/bin/activate` |
+| `USBError: Access denied` / `Permission denied: /dev/...` | Not in `plugdev`/`dialout`, or not logged out and back in |
+| `USBError: Resource busy` | OpenOCD or another script has channel A open: stop it, or use `-p 1` |
 
 ## Other PY32 parts
 

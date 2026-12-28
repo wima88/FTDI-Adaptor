@@ -1,2 +1,3 @@
 pyftdi>=0.57
+pyserial>=3.5
 pyocd>=0.36

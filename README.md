@@ -176,7 +176,7 @@ sudo udevadm control --reload && sudo udevadm trigger
 ```sh
 cd usb_gpio_board/rev2/FTDI-driver
 chmod +x session.sh */flash.sh tools/*.py   # if your checkout lost the exec bits
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # only for boardio -p 2 / flm2tcl
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # pyftdi, pyserial (examples, boardio -p 2), pyocd
 ```
 
 **4. Plug in the board and check it:**
@@ -206,7 +206,7 @@ mcxn947/flash.sh --probe                     # read-only test against an FRDM-MC
 picocom -b 115200 /dev/serial/by-id/usb-FTDI_Dual_RS232-HS-if01-port0
 ```
 
-**7. Flash and debug.** See [`FTDI-driver/README.md`](FTDI-driver/README.md):
+**7. Flash, debug and run the examples.** See [`FTDI-driver/README.md`](FTDI-driver/README.md#examples) for the example scripts (flash, UART loopback, blinky, IO loopback):
 
 ```sh
 PY32F002A/flash.sh app.elf
@@ -221,4 +221,4 @@ mcxn947/flash.sh zephyr.bin
 | `Error connecting DP: cannot read IDR` | Target unpowered, wrong J5 shunt (a 5 V target on 3V3 fails intermittently), SWD wiring, or no common ground (target GND must connect to a GND pin of J2/J6) |
 | `LIBUSB_ERROR_ACCESS` | Not in `plugdev`, or you haven't logged out/in since adding the group |
 | D3 lights, then goes off | OpenOCD exited (see its error) |
-| Inputs read 1 with nothing connected | FTDI pull-ups, normal when IN lines float |
+| Unconnected input reads 1 | Normal only if that input stage isn't fitted (FTDI pull-ups). A fitted input reads 0 when unconnected (100k pull-down) |
