@@ -1,0 +1,50 @@
+# Labgrid environment: FTDI-Adaptor (rev2 board) + Puya PY32F002A, J5 on TGT
+#   pytest --lg-env env-py32.yaml          (run from this folder; see README.md)
+# One board on the USB bus is assumed. With several FT2232H boards, add an ID_PATH (USB port) or
+# ID_SERIAL_SHORT (needs a programmed EEPROM) entry to both match blocks.
+imports:
+  - ftdi_adaptor.py
+
+tools:
+  openocd: openocd
+
+targets:
+  main:
+    resources:
+      # The FT2232H itself; channel A (SWD + IO) is opened by bus/address from this match.
+      - USBDebugger:
+          match:
+            DEVTYPE: usb_device
+            ID_VENDOR_ID: "0403"
+            ID_MODEL_ID: "6010"
+      # Channel B = target UART (J2 5/17, J6 7/8)
+      - USBSerialPort:
+          match:
+            ID_VENDOR_ID: "0403"
+            ID_MODEL_ID: "6010"
+            ID_USB_INTERFACE_NUM: "01"
+          speed: 115200
+    drivers:
+      - FTDIAdaptorIODriver: {}
+      - FTDIAdaptorOutputDriver: {name: out0, pin: OUT0}
+      - FTDIAdaptorOutputDriver: {name: out1, pin: OUT1}
+      - FTDIAdaptorOutputDriver: {name: out2, pin: OUT2}
+      - FTDIAdaptorOutputDriver: {name: out3, pin: OUT3}
+      - FTDIAdaptorOutputDriver: {name: out4, pin: OUT4}
+      - FTDIAdaptorInputDriver: {name: in0, pin: IN0}
+      - FTDIAdaptorInputDriver: {name: in1, pin: IN1}
+      - FTDIAdaptorInputDriver: {name: in2, pin: IN2}
+      - FTDIAdaptorInputDriver: {name: in3, pin: IN3}
+      - FTDIAdaptorInputDriver: {name: in4, pin: IN4}
+      - FTDIAdaptorResetDriver: {}
+      - SerialDriver: {}
+      - FTDIAdaptorOpenOCDDriver:
+          config:
+            - ../interface/rev2-ftdi.cfg
+            - ../PY32F002A/target.cfg
+            - ../PY32F002A/py32_flash.tcl
+          # {filename} is replaced with the .bin (load() converts .elf/.hex first)
+          load_commands: ["init", "py32_flash {filename} 0x08000000", "shutdown"]
+          # connect + read flash geometry, no writes; leaves the target running
+          probe_commands: ["init", "py32_prep", "py32_reset", "shutdown"]
+      - FTDIAdaptorStrategy: {}

@@ -1,7 +1,7 @@
 # FTDI-driver: OpenOCD support for the USB debug/IO board rev2 (FT2232H)
 
 > Assisted by: **Claude Code** (Anthropic agent, model Claude Opus 5.5). It wrote the OpenOCD configs,
-> the MCXN947/PY32 Tcl flash loaders, `boardio.py`, `flm2tcl.py` and the `examples/` scripts, and verified them on the hand-built
+> the MCXN947/PY32 Tcl flash loaders, `boardio.py`, `flm2tcl.py`, the `examples/` scripts and the `labgrid/` drivers, and verified them on the hand-built
 > rev2 board, December 2026.
 
 Stock OpenOCD 0.12 (Ubuntu package): no patched OpenOCD, and no flash driver needed. Channel A of
@@ -19,7 +19,8 @@ Linux PC, see [`../README.md`](../README.md#linux-setup-guide).
 | `tools/boardio.py` | IO: `status`, `set OUT0=1`, `watch`, `selftest`; `-p 2` = IO without OpenOCD (needs pyftdi) |
 | `tools/flm2tcl.py` | Turn a Puya `.FLM` (from the DFP pack) into `algo/<name>.bin/.tcl` (needs pyOCD) |
 | `examples/` | Example test scripts: MCXN flash, UART loopback, 1 Hz blinky, IO loopback (see [Examples](#examples)) |
-| `requirements.txt` | Python packages: `pyftdi` (IO without OpenOCD), `pyserial` (UART example), `pyocd` (flm2tcl only) |
+| `labgrid/` | Labgrid drivers + pytest HIL tests for MCXN947 and PY32 (see [`labgrid/README.md`](labgrid/README.md)) |
+| `requirements.txt` | Python packages: `pyftdi` (IO without OpenOCD), `pyserial` (UART example), `pyocd` (flm2tcl only), `labgrid` + `pytest` (labgrid tests) |
 
 ## Use
 
@@ -69,7 +70,7 @@ groups, then log out and back in). Then, in this folder:
 ```sh
 cd ~/FTDI-Adaptor/FTDI-driver              # wherever you cloned the repo
 python3 -m venv .venv                      # private Python environment for the packages
-.venv/bin/pip install -r requirements.txt  # pyftdi, pyserial, pyocd
+.venv/bin/pip install -r requirements.txt  # pyftdi, pyserial, pyocd, labgrid, pytest
 chmod +x examples/*.py                     # make the scripts runnable (once)
 ```
 
